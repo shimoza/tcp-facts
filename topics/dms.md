@@ -1,23 +1,34 @@
-<!-- TCP Facts, dataset of 2026-11-23. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2026-12-23. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-11-23: dms
+# TCP Facts 2026-12-02: dms
 
+- When the disk usage of a DMS for Kafka instance reaches the capacity threshold of 95%, the policy Automatically delete deletes 10% of the earliest messages and keeps production and consumption running (data may be lost). The policy Stop production blocks new messages but keeps existing messages consumable. (KB-365E, V1 docs, checked 2026-11-28)
+- A single-node Kafka instance in DMS for Kafka on T Cloud Public (TCP) has one broker, supports only Kafka 2.7 and is meant for test scenarios, not for production. The flavors are kafka.2u4g.single.small (100 partitions) and kafka.2u4g.single (250 partitions), both with 100 to 10,000 GB of storage space. (KB-3XI4, V1 docs, checked 2026-11-28)
+- For a Kafka instance in DMS for Kafka on T Cloud Public (TCP) the number of partitions of a topic can only be increased: plan the partition count with that in mind. (KB-4SRO, V1 docs, checked 2026-11-28)
 - The DMS documentation handles the move from a single-AZ Kafka instance to a cross-AZ one as a migration to a new instance: create the target with specifications not lower than the original, create the topics with the same settings, then move producers and consumers (production first, production later, or consumption first with a Smart Connect replication task). (KB-5EBZ, V1 docs, checked 2026-09-25)
+- DMS for Kafka on T Cloud Public (TCP) rejects a message with a length of more than 10 MB and the production fails. (KB-BI3S, V1 docs, checked 2026-11-28)
 - A DMS for Kafka instance is deployed in one AZ or in at least three AZs. Two AZs cannot be selected. (KB-DB6R, V1 docs, checked 2026-09-25)
+- DMS for Kafka on T Cloud Public (TCP) supports batch export of topics but not batch import. Automatic topic creation is supported. (KB-EZ4A, V1 docs, checked 2026-11-28)
 - A DMS for Kafka instance cannot be upgraded to a higher Kafka version after it is created. The documentation says to create another Kafka instance with the higher version instead. (KB-FK4Y, V1 docs, checked 2026-09-25)
 - Distributed Message Service (DMS) is a managed message queuing service: DMS for Kafka provides Kafka instances that are compatible with open-source Apache Kafka and are reached with open-source Kafka clients, with a configurable number of partitions and replicas, as single-broker or cluster flavors of 3 to 50 brokers. Since May 2026 DMS also offers RocketMQ instances as single instance or cluster. The Regions and Endpoints page lists API endpoints for DMS in eu-de and eu-nl. (KB-IXZ3, V0 recheck due, contract, checked 2026-10-14)
+- DMS for Kafka on T Cloud Public (TCP) does not support Kerberos authentication. Clients authenticate with SASL. API calls use tokens or AK and SK. (KB-LU5T, V1 docs, checked 2026-11-28)
+- The storage space of a cluster Kafka instance in DMS for Kafka on T Cloud Public (TCP) can only be expanded: a later reduction of the storage space is ruled out by the constraints page. (KB-MSOM, V1 docs, checked 2026-11-28)
+- In DMS for Kafka a topic can have 1 to 200 partitions. A topic name has 3 to 200 characters. Automatically created topics get 3 partitions and 3 replicas on cluster instances (1 and 1 on single-node instances) and an aging time of 72 hours. (KB-OOOD, V1 docs, checked 2026-11-28)
 - On 2026-11-19 in eu-de, GET /v2/rocketmq/products on the DMS endpoint listed RocketMQ version 5.x with product types single.basic, cluster.basic, cluster.small and cluster. (KB-OV4J, V3 live, checked 2026-11-19)
 - On 2026-09-25 the DMS Kafka product catalog (GET /v2/kafka/products) listed Kafka versions 2.7 and 3.x for new instances in eu-de and eu-nl, and GET /v2/available-zones returned three AZs in each region. The FAQ page of the docs mirror still names v2.3.0 as well. (KB-PBIU, V0 recheck due, live, checked 2026-09-25)
 - The AZs of a DMS for Kafka instance cannot be changed after creation, so a single-AZ instance cannot become a multi-AZ instance. To use several AZs you create another instance. (KB-PEZB, V1 docs, checked 2026-09-25)
 - Smart Connect, the DMS function that replicates data between two Kafka instances, is not available for single-node Kafka instances, only for cluster instances. (KB-Q7ZJ, V1 docs, checked 2026-09-25)
+- DMS for Kafka on T Cloud Public (TCP) allows by default a maximum of 1000 connections from each client IP address to each broker. Excess connections are rejected. (KB-QGV4, V1 docs, checked 2026-11-28)
 - On 2026-11-19 in eu-de, GET /v2/rabbitmq/products on the DMS endpoint answered HTTP 200 with engine rabbitmq, version 3.8.35 and product types single and cluster, although the RabbitMQ documentation repository holds no content and the service description of 2026-10-09 does not name RabbitMQ. (KB-QJIW, V3 live, checked 2026-11-19)
 - On 2026-11-19 in eu-de, GET /v2/kafka/products on the DMS endpoint listed Kafka versions 2.7 and 3.x only, with product types single, cluster and cluster.small. Kafka 2.3.0, which the DMS user guide still names as a cluster version, was not in the catalog. (KB-UNPY, V3 live, checked 2026-11-19)
+- In DMS for Kafka on T Cloud Public (TCP) the cluster flavor kafka.12u24g.cluster allows 1,500 partitions per broker and kafka.16u32g.cluster allows 2,000 partitions per broker, with 3 to 50 brokers and up to 1,500,000 GB of storage space. (KB-VIMW, V1 docs, checked 2026-11-28)
+- In DMS for Kafka on T Cloud Public (TCP) a cluster Kafka instance has 3 to 30 brokers for the flavors kafka.2u4g.cluster.small, kafka.2u4g.cluster and kafka.4u8g.cluster. It has 3 to 50 brokers for kafka.8u16g.cluster and larger. The maximum partitions per broker are 100, 250, 500 and 1000 for kafka.2u4g.cluster.small, kafka.2u4g.cluster, kafka.4u8g.cluster and kafka.8u16g.cluster. (KB-YC53, V1 docs, checked 2026-11-28)
 - In TCP eu-de on 2026-09-25 the classic DMS queue path GET /v1.0/{project_id}/queues returns HTTP 404 and the Kafka instance paths respond normally. The quota paths GET /v2/{project_id}/quotas, documented in the RocketMQ API reference, and GET /v1.0/{project_id}/quotas/dms answer 200 with Kafka and RocketMQ instance quotas. (KB-ZFRE, V4 kept live, checked 2026-09-25)

@@ -1,0 +1,40 @@
+{
+ "dataset": "TCP Facts",
+ "facts": {
+  "counted_by": "jq -s 'map(select(.id)) | length' facts.jsonl",
+  "value": 2552
+ },
+ "facts_recheck_due": {
+  "counted_by": "jq -s 'map(select(.recheck_due)) | length' facts.jsonl",
+  "value": 267
+ },
+ "facts_tested_live": {
+  "counted_by": "jq -s 'map(select(.grade == \"live\")) | length' facts.jsonl",
+  "value": 1616
+ },
+ "facts_weekly_check": {
+  "counted_by": "jq -s 'map(select(.level == \"V4\")) | length' facts.jsonl",
+  "value": 103
+ },
+ "licence_code": {
+  "counted_by": "grep SPDX-License-Identifier tcp_facts_mcp.py: the licence of the code",
+  "value": "Apache-2.0"
+ },
+ "licence_data": {
+  "counted_by": "head -n 1 LICENSE: the licence of the facts",
+  "value": "CC BY 4.0"
+ },
+ "released": {
+  "counted_by": "jq -r 'select(.dataset) | .date' facts.jsonl",
+  "value": "2026-12-02"
+ },
+ "service_description": "18.11.2026",
+ "services_covered": {
+  "counted_by": "services.md lines whose service a stable, positive fact of facts.jsonl opens with by name (awb dataset build, plain_service_facts): no jq expression, the match uses the service names",
+  "value": 76
+ },
+ "services_orderable": {
+  "counted_by": "jq -Rn '[inputs | select(test(\"^- [0-9]\"))] | length' services.md",
+  "value": 76
+ }
+}
