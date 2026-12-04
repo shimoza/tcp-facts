@@ -1,6 +1,6 @@
-<h1 align="center">TCP Facts MCP server</h1>
+<h1 align="center">TCP Facts: unofficial T Cloud Public MCP server</h1>
 
-Ask your own assistant about T Cloud Public (TCP) and get answers from 2665 checked facts, each with its source, its check date and a validation level. It runs on your machine, reads only its own files, needs no key and opens no network connection unless you switch on live prices or the update check. Works with Claude Desktop, Claude Code, VS Code and any other MCP client. Dataset of 2026-12-04, a new one about every week.
+TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP and get answers from 2665 checked facts, each with its source, its check date and a validation level. It runs on your machine, reads only its own files, needs no key and opens no network connection unless you switch on live prices or the update check. Works with Claude Desktop, Claude Code, VS Code and any other MCP client. Dataset of 2026-12-04, a new one about every week.
 
 > **Unofficial and independent.** Not a product of, and not endorsed by, T-Systems or Deutsche Telekom; it speaks for nobody but its author. Built only from public sources (the public documentation, the public service description, the public price API), with respect for robots.txt and the terms of those sources. No customer data and no confidential information. No warranty: the provider's contract documents are binding.
 
