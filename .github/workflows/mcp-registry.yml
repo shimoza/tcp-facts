@@ -1,0 +1,50 @@
+# Publishes each release of TCP Facts to the official MCP Registry as io.github.shimoza/tcp-facts.
+# Login by GitHub OIDC, so no token is stored. The tag YYYY-MM-DD becomes the version YYYY.M.D.
+name: MCP Registry
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (YYYY-MM-DD)"
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get mcp-publisher (pinned, checksum checked)
+        run: |
+          curl -sSfL -o mp.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  mp.tgz" | sha256sum -c -
+          tar -xzf mp.tgz mcp-publisher
+      - name: Write server.json
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -eu
+          case "$TAG" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "not a dataset tag: $TAG"; exit 1;; esac
+          URL="https://github.com/shimoza/tcp-facts/releases/download/$TAG/tcp-facts-$TAG.mcpb"
+          curl -sSfL -o pkg.mcpb "$URL"
+          SHA=$(sha256sum pkg.mcpb | cut -d' ' -f1)
+          VER=$(echo "$TAG" | awk -F- '{printf "%d.%d.%d", $1, $2, $3}')
+          cat > server.json <<JSON
+          {
+            "\$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.shimoza/tcp-facts",
+            "title": "TCP Facts: unofficial T Cloud Public MCP server",
+            "description": "Unofficial T Cloud Public (TCP) MCP server: checked facts about TCP services, limits and prices.",
+            "repository": {"url": "https://github.com/shimoza/tcp-facts", "source": "github"},
+            "websiteUrl": "https://shimoza.github.io/tcp-facts/",
+            "version": "$VER",
+            "packages": [{"registryType": "mcpb", "identifier": "$URL", "fileSha256": "$SHA", "transport": {"type": "stdio"}}]
+          }
+          JSON
+          cat server.json
+      - name: Publish
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
