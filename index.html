@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCP MCP server: unofficial T Cloud Public (TCP) MCP server | TCP Facts</title>
+<meta name="description" content="TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Checked facts about TCP services, limits, flavors and prices for Claude and any MCP client. Read-only, no key, CC BY 4.0.">
+<meta name="keywords" content="T Cloud Public MCP server, TCP MCP, TCP MCP server, T Cloud Public MCP, MCP server, Model Context Protocol, Claude, TCP Facts">
+<link rel="canonical" href="https://shimoza.github.io/tcp-facts/">
+<meta property="og:title" content="TCP Facts: unofficial T Cloud Public MCP server">
+<meta property="og:description" content="Checked facts about T Cloud Public (TCP) for Claude and any MCP client. Read-only, no key.">
+<meta property="og:url" content="https://shimoza.github.io/tcp-facts/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TCP Facts MCP server","alternateName":["T Cloud Public MCP server","TCP MCP server","TCP MCP"],"applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Unofficial T Cloud Public (TCP) MCP server with checked facts for Claude and any MCP client.","url":"https://shimoza.github.io/tcp-facts/","codeRepository":"https://github.com/shimoza/tcp-facts","license":"https://creativecommons.org/licenses/by/4.0/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<style>
+:root{--bg:#fbfbfc;--fg:#1d2330;--muted:#5a6375;--card:#ffffff;--line:#dde1e8;--accent:#b0246f;--code:#f1f3f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e6e9ef;--muted:#a1a9b8;--card:#1c2028;--line:#2c323d;--accent:#f0b167;--code:#232833}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}h2{font-size:1.2rem;margin:32px 0 8px}
+p,li{color:var(--fg)}.lead{font-size:1.1rem;color:var(--muted)}.note{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:6px;font-size:.95rem}
+code{background:var(--code);padding:2px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto}pre code{padding:0}
+a{color:var(--accent)}footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>TCP Facts: unofficial T Cloud Public MCP server</h1>
+<p class="lead">TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP services, limits, flavors and prices and get answers from checked facts. Each fact has its source, its check date and a validation level.</p>
+<p class="note"><strong>Unofficial and independent.</strong> It is not a product of T-Systems or Deutsche Telekom and they do not endorse it. Built only from public sources. No warranty: the provider's contract documents are binding.</p>
+
+<h2>Install</h2>
+<ul>
+<li>Claude Desktop, one click: download <a href="https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb">tcp-facts.mcpb</a> and open it (needs Python 3.10 or newer).</li>
+<li>Claude Code:</li>
+</ul>
+<pre><code>claude mcp add tcp-facts -- uvx --from git+https://github.com/shimoza/tcp-facts tcp-facts-mcp</code></pre>
+<ul><li>Any other MCP client (VS Code, Cursor and others): the command <code>uvx</code> with the same arguments. The JSON is in the <a href="https://github.com/shimoza/tcp-facts#mcp-clients">README</a>.</li></ul>
+
+<h2>What the TCP MCP server does</h2>
+<ul>
+<li>Searches checked facts about T Cloud Public and cites each one with its id, check date and level.</li>
+<li>Says if a service is offered according to the public service description.</li>
+<li>Finds prices from the public price API when you switch on <code>--live</code>.</li>
+<li>Warns when the dataset is old. A new dataset comes out about every week.</li>
+</ul>
+
+<h2>Safe for a work machine</h2>
+<ul>
+<li>Read-only. It reads the files of its own folder and writes no file.</li>
+<li>No key, no account, no telemetry.</li>
+<li>No network connection without <code>--live</code> or <code>--check-update</code>.</li>
+<li>One readable Python file, standard library only.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li>Source and data: <a href="https://github.com/shimoza/tcp-facts">github.com/shimoza/tcp-facts</a></li>
+<li>Releases: <a href="https://github.com/shimoza/tcp-facts/releases">all releases</a></li>
+<li>Report a wrong fact: <a href="https://github.com/shimoza/tcp-facts/issues">issues</a></li>
+<li>Built by the <a href="https://github.com/shimoza/tcp-awb">Architect Workbench</a>, the open source TCP harness that builds and checks these facts.</li>
+</ul>
+<footer>Facts under CC BY 4.0. T Cloud Public is a name of its owner, used here only to say what the facts are about.</footer>
+</main>
+</body>
+</html>
