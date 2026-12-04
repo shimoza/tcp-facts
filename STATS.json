@@ -2,7 +2,7 @@
  "dataset": "TCP Facts",
  "facts": {
   "counted_by": "jq -s 'map(select(.id)) | length' facts.jsonl",
-  "value": 2642
+  "value": 2665
  },
  "facts_recheck_due": {
   "counted_by": "jq -s 'map(select(.recheck_due)) | length' facts.jsonl",
@@ -10,7 +10,7 @@
  },
  "facts_tested_live": {
   "counted_by": "jq -s 'map(select(.grade == \"live\")) | length' facts.jsonl",
-  "value": 1694
+  "value": 1719
  },
  "facts_weekly_check": {
   "counted_by": "jq -s 'map(select(.level == \"V4\")) | length' facts.jsonl",

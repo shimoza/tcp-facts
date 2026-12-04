@@ -1,48 +1,55 @@
-<h1 align="center">TCP Facts</h1>
+<h1 align="center">TCP Facts MCP server</h1>
 
-<p align="center"><b>Checked facts about T Cloud Public (TCP) for the architects and engineers who ask an AI assistant about it, dataset of 2026-12-04</b><br>A product of the <a href="https://github.com/shimoza/tcp-awb">Architect Workbench</a>, the open source TCP harness that builds and checks these facts</p>
+Ask your own assistant about T Cloud Public (TCP) and get answers from 2665 checked facts, each with its source, its check date and a validation level. It runs on your machine, reads only its own files, needs no key and opens no network connection unless you switch on live prices or the update check. Works with Claude Desktop, Claude Code, VS Code and any other MCP client. Dataset of 2026-12-04, a new one about every week.
 
 > **Unofficial and independent.** Not a product of, and not endorsed by, T-Systems or Deutsche Telekom; it speaks for nobody but its author. Built only from public sources (the public documentation, the public service description, the public price API), with respect for robots.txt and the terms of those sources. No customer data and no confidential information. No warranty: the provider's contract documents are binding.
 
-<p align="center">Claude Desktop, one click: <a href="https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb">tcp-facts.mcpb</a> (needs Python 3.10 or newer)</p>
+- Claude Desktop, one click: download the release asset [tcp-facts.mcpb](https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb) and open it (needs Python 3.10 or newer).
+- Claude Code: `claude mcp add tcp-facts -- uvx --from git+https://github.com/shimoza/tcp-facts tcp-facts-mcp`
+- Any other MCP client: the command `uvx` with the same arguments in its MCP configuration, [the JSON is below](#mcp-clients). No uv or no internet from the tool: the zip of the release and `python3 tcp_facts_mcp.py`.
+
+For the security check of a work machine:
+- Read-only. The server reads the files of its own folder and writes no file.
+- No key, no account, no telemetry.
+- No network connection without `--live` (prices from the public price API) or `--check-update` (one question to GitHub per start, no download).
+- One readable Python file, standard library only. The sha256 of the zip, HOW-TO.pdf and MANIFEST.json, three release assets, is in the notes of each release; the sha256 of each file of the zip is in MANIFEST.json.
 
 <p align="center">
   <img alt="Unofficial" src="https://img.shields.io/badge/Status-Unofficial-c64a3d">
-  <img alt="Facts: 2642" src="https://img.shields.io/badge/Facts-2642-2f6fd1">
+  <img alt="Facts: 2665" src="https://img.shields.io/badge/Facts-2665-2f6fd1">
   <img alt="Best before: 2027-01-03" src="https://img.shields.io/badge/Best_before-2027--01--03-e0b43a">
   <img alt="License: CC BY 4.0" src="https://img.shields.io/badge/License-CC_BY_4.0-3f9d5a">
   <a href="#mcp-clients"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8a63b8"></a>
 </p>
-
-
-## Use
-
-1. Attach facts.md to any assistant (ChatGPT, Claude, Gemini, Copilot or a local model) and type `Use the attached TCP Facts. Answer: <your question>`.
-2. One click in Claude Desktop: download [tcp-facts.mcpb](https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb), a release asset, and open it.
-3. Claude Code, in a clone of this repository: `claude mcp add tcp-facts -- python3 "$PWD/tcp_facts_mcp.py"`.
+<p align="center">A product of the <a href="https://github.com/shimoza/tcp-awb">Architect Workbench</a>, the open source TCP harness that builds and checks these facts</p>
 
 
 ## What this proves
 
-- **2642 facts**, each with its source and check date: `jq -s 'map(select(.id)) | length' facts.jsonl`
-- **1694 facts tested live** on a TCP tenant, the others from the service description or the vendor documentation: `jq -s 'map(select(.grade == "live")) | length' facts.jsonl`
+- **2665 facts**, each with its source and check date: `jq -s 'map(select(.id)) | length' facts.jsonl`
+- **1719 facts tested live** on a TCP tenant, the others from the service description or the vendor documentation: `jq -s 'map(select(.grade == "live")) | length' facts.jsonl`
 - **76 services** of the service description of 18.11.2026, each offered or not in services.md, 76 of them with a plain fact: `jq -Rn '[inputs | select(test("^- [0-9]"))] | length' services.md`
 - **12 weekly releases** since 2026-10-10, this one of 2026-12-04: `gh release list --repo shimoza/tcp-facts --limit 1000 --json tagName --jq length`
 
 Example fact, as facts.md holds it (`jq -c 'select(.id == "KB-232P")' facts.jsonl` shows its source):
 - Each ECS flavor exposes info:cpu:name in os_extra_specs, giving CPU microarchitecture and clock, for example Intel Cascade Lake 2.6GHz. The newest s9 and c9 families return masked values such as Intel CPU N.NGHz or General Purpose Processor. (KB-232P, V4 kept live, checked 2026-07-19)
 
-Freshness: 262 of the 2642 facts wait for a recheck and are used with their check date: `jq -c 'select(.recheck_due) | {id, checked}' facts.jsonl`. 103 of the 2642 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date and is checked again when it expires (availability after 30 days, API behaviour after 180, stable facts after 365) or earlier when a release note, a new revision of the service description or a changed documentation page asks for it.
+Freshness: 262 of the 2665 facts wait for a recheck and are used with their check date: `jq -c 'select(.recheck_due) | {id, checked}' facts.jsonl`. 103 of the 2665 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date and is checked again when it expires (availability after 30 days, API behaviour after 180, stable facts after 365) or earlier when a release note, a new revision of the service description or a changed documentation page asks for it.
 
 Released 2026-12-04. Licence: the facts are CC BY 4.0 (LICENSE); the code, tcp_facts_mcp.py, is Apache-2.0 (LICENSE-CODE). Every number above is in STATS.json with the command that counts it.
 
-Build of 2026-12-04 12:48 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
 
-2642 checked facts about T Cloud Public (TCP) with the list of orderable services. Made to be dropped into any AI assistant. Prices are not part of the dataset: they come live from the public price API with --live.
+## No MCP client?
 
-1694 facts were tested live on a TCP tenant, 776 come from the vendor documentation and 172 from the service description (revision 18.11.2026). No fact from hearsay, no customer, no project, no credential.
+Attach facts.md to any assistant (ChatGPT, Claude, Gemini, Copilot or a local model) and type `Use the attached TCP Facts. Answer: <your question>`. The file carries its own rules in its first lines. For one topic only, take its file from topics/.
 
-344 of the 776 documentation facts come from the open source repositories of the GitHub organisation opentelekomcloud-docs, published under the Apache License 2.0. The public source of each of the others is in facts.jsonl. The documentation website is not crawled, its robots.txt disallows all robots. Sources whose terms forbid automated analysis are not used, so the community portal and internal documentation are left out. The live checks ran on the compiler's own TCP test tenants.
+Build of 2026-12-04 15:34 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
+
+2665 checked facts about T Cloud Public (TCP) with the list of orderable services. Made to be dropped into any AI assistant. Prices are not part of the dataset: they come live from the public price API with --live.
+
+1719 facts were tested live on a TCP tenant, 774 come from the vendor documentation and 172 from the service description (revision 18.11.2026). No fact from hearsay, no customer, no project, no credential.
+
+343 of the 774 documentation facts come from the open source repositories of the GitHub organisation opentelekomcloud-docs, published under the Apache License 2.0. The public source of each of the others is in facts.jsonl. The documentation website is not crawled, its robots.txt disallows all robots. Sources whose terms forbid automated analysis are not used, so the community portal and internal documentation are left out. The live checks ran on the compiler's own TCP test tenants.
 
 
 ## What the facts cover
@@ -117,7 +124,7 @@ A good answer quotes the fact and its id, for example (KB-MZQU) for this one, so
 
 What the dataset does not hold and never will: commitments on certificates and attestations, SLA values, support hours and response times, prices and subcontractors. These are contract matters: check them in the contract. A fact that touches one of them is background from a public source, not a commitment.
 
-What it does hold: facts that name a certificate or an attestation as a public source lists it, 69 of them (topics/apig.md, topics/cce.md, topics/eip.md, topics/elb.md, topics/iam.md, topics/migration.md, topics/network.md, topics/obs.md, topics/rds-mssql.md, topics/security.md, topics/tender.md, topics/waf.md). Such a fact says what the source lists on its check date; whether a certificate covers your contract is a contract matter.
+What it does hold: facts that name a certificate or an attestation as a public source lists it, 71 of them (topics/apig.md, topics/cce.md, topics/eip.md, topics/elb.md, topics/iam.md, topics/migration.md, topics/network.md, topics/obs.md, topics/rds-mssql.md, topics/security.md, topics/tender.md, topics/waf.md). Such a fact says what the source lists on its check date; whether a certificate covers your contract is a contract matter.
 
 
 ## Validation levels
@@ -127,9 +134,9 @@ Every fact carries one level, after its id in facts.md and as "level" in facts.j
 | level | what it means | how it stays true | facts |
 |---|---|---|---|
 | V4 kept live | Tested live on a TCP tenant and inside its check period. | A check block repeats the test every week by itself. | 103 |
-| V3 live | Tested live on a TCP tenant and inside its check period. | No check block yet: it is tested again when it expires. | 1475 |
+| V3 live | Tested live on a TCP tenant and inside its check period. | No check block yet: it is tested again when it expires. | 1500 |
 | V2 contract | Stated by the current service description and inside its check period. | Checked again when the service description gets a new revision. | 43 |
-| V1 docs | Taken from the vendor documentation and inside its check period. | Checked again when its documentation page changes or when it expires. | 759 |
+| V1 docs | Taken from the vendor documentation and inside its check period. | Checked again when its documentation page changes or when it expires. | 757 |
 | V0 recheck due | Past its check date, or a recheck contradicted it. | Use it only with its check date and say that it waits for a recheck. | 262 |
 
 
@@ -148,41 +155,59 @@ How you use it is your responsibility as the user. The dataset gives you checked
 
 ## MCP clients
 
-tcp_facts_mcp.py is a read-only MCP server over the files beside it: one Python file, standard library only, Python 3.10 or newer, JSON-RPC 2.0 over stdio. It has four tools: tcp_facts_search (facts by words, tag or grade), tcp_service_check (offered or not, from services.md), tcp_price_find (live price rows of eu-de or eu-nl, only with --live) and tcp_calculate (exact arithmetic in hours, a month is 720 h). It reads no file outside its folder, opens no connection without --live and writes nothing.
+tcp_facts_mcp.py is a read-only MCP server over the files beside it: one Python file, standard library only, Python 3.10 or newer, JSON-RPC 2.0 over stdio. It has five tools: tcp_facts_search (facts by words, tag or grade, each with a ready citation line), tcp_fact_get (one fact by its id with its source), tcp_service_check (offered or not, from services.md), tcp_price_find (live price rows of eu-de or eu-nl, only with --live) and tcp_calculate (exact arithmetic in hours, a month is 720 h). It reads no file outside its folder, opens no connection without --live or --check-update and writes nothing.
 
-Claude Desktop, one click: download https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb (a release asset of the newest release, the same bytes as its release asset tcp-facts-<date>.mcpb) and open it (double click, or drag it into Settings, Extensions). Claude Desktop shows the extension and its four tools; press Install. The file carries the server and the data of that build. It needs Python 3.10 or newer on the machine.
+Claude Desktop, one click: download https://github.com/shimoza/tcp-facts/releases/latest/download/tcp-facts.mcpb (a release asset of the newest release, the same bytes as its release asset tcp-facts-<date>.mcpb) and open it (double click, or drag it into Settings, Extensions). Claude Desktop shows the extension and its five tools; press Install. The file carries the server and the data of that build. It needs Python 3.10 or newer on the machine. The settings of the extension have two switches, "Live prices" and "Check for a newer dataset". Both are off until you turn them on.
 
-Any other client: unpack the zip of the latest release or clone github.com/shimoza/tcp-facts, then add the server by hand. Replace /path/to/tcp-facts with that folder, the one that holds facts.jsonl and tcp_facts_mcp.py.
+With uv on the machine no download by hand is needed: uvx takes the server and its data from this repository. Claude Code:
+
+```bash
+claude mcp add tcp-facts -- uvx --from git+https://github.com/shimoza/tcp-facts tcp-facts-mcp
+```
 
 Claude Desktop by hand, in claude_desktop_config.json:
 
 ```json
-{"mcpServers": {"tcp-facts": {"command": "python3", "args": ["/path/to/tcp-facts/tcp_facts_mcp.py"]}}}
-```
-
-Claude Code:
-
-```bash
-claude mcp add tcp-facts -- python3 /path/to/tcp-facts/tcp_facts_mcp.py
+{"mcpServers": {"tcp-facts": {"command": "uvx", "args": ["--from", "git+https://github.com/shimoza/tcp-facts", "tcp-facts-mcp"]}}}
 ```
 
 VS Code (and GitHub Copilot in it), in .vscode/mcp.json:
 
 ```json
+{"servers": {"tcp-facts": {"type": "stdio", "command": "uvx", "args": ["--from", "git+https://github.com/shimoza/tcp-facts", "tcp-facts-mcp"]}}}
+```
+
+With pipx the command is `pipx run --spec git+https://github.com/shimoza/tcp-facts tcp-facts-mcp`. uvx and pipx fetch the repository from GitHub themselves when they start the server (uvx took the newest release at each start when this was tried with uv 0.13); the server they start opens no connection. To stay on one release, put its date after the address, such as git+https://github.com/shimoza/tcp-facts@<date>.
+
+No uv or no internet from the tool: unpack the zip of the latest release or clone github.com/shimoza/tcp-facts and name the file. Replace /path/to/tcp-facts with that folder, the one that holds facts.jsonl and tcp_facts_mcp.py. The command is then python3 with one argument, here for Claude Code, for claude_desktop_config.json and for .vscode/mcp.json:
+
+```bash
+claude mcp add tcp-facts -- python3 /path/to/tcp-facts/tcp_facts_mcp.py
+```
+
+```json
+{"mcpServers": {"tcp-facts": {"command": "python3", "args": ["/path/to/tcp-facts/tcp_facts_mcp.py"]}}}
+```
+
+```json
 {"servers": {"tcp-facts": {"type": "stdio", "command": "python3", "args": ["/path/to/tcp-facts/tcp_facts_mcp.py"]}}}
 ```
 
-Add "--live" to the arguments for prices: they come live from the public price API (no credentials) and are not part of the dataset; without it tcp_price_find says so. Claude Desktop opens its file under Settings, Developer, Edit Config and loads a change only after a full quit and start. Give the path in full, never relative to a folder. On Windows the command is python or py. In the JSON every backslash of a path is written twice. The rules of "Before you use it with a public model" apply here too: the client sends your questions to its model provider.
+Add "--live" to the arguments for prices: they come live from the public price API (no credentials) and are not part of the dataset; without it tcp_price_find says so. Every price row carries its fetch time and the address of the price API. Add "--check-update" and the server asks GitHub once per start for the date of the newest release and says so when this dataset is older; it never downloads anything. Both calls use the proxy of the usual environment variables (HTTPS_PROXY, NO_PROXY). Without the two switches the server opens no connection at all.
+
+Every answer carries the date of the dataset and its age in days. From 21 days on it carries a warning. Every fact comes with a citation line such as (KB-XXXX, V3 live, checked <date>, TCP Facts <date>). A fact that looks wrong: open [Report a wrong fact](https://github.com/shimoza/tcp-facts/issues/new?template=wrong-fact.yml) and name its id. One person reads the reports and no response time is promised.
+
+Claude Desktop opens its file under Settings, Developer, Edit Config and loads a change only after a full quit and start. Give the path in full, never relative to a folder. On Windows the command is python or py. In the JSON every backslash of a path is written twice. The rules of "Before you use it with a public model" apply here too: the client sends your questions to its model provider.
 
 
 ## Files
 
-facts.md: all facts, grouped by topic. facts.jsonl: the same facts with source, tags, class, expiry and the evidence of negatives, for RAG and tools. topics/<topic>.md: one file per topic. services.md: the 76 services orderable per the service description of 18.11.2026. tcp_facts_mcp.py: a read-only MCP server over these files for Claude, VS Code or any MCP client; its first lines say how to add it. LICENSE-CODE: the Apache-2.0 licence of that server. Release assets, in the zip and on every release: MANIFEST.json (counts, dates and the sha256 of every file), HOW-TO.pdf (this how-to) and tcp-facts.mcpb (the one-click file for Claude Desktop).
+facts.md: all facts, grouped by topic. facts.jsonl: the same facts with source, tags, class, expiry and the evidence of negatives, for RAG and tools. topics/<topic>.md: one file per topic. services.md: the 76 services orderable per the service description of 18.11.2026. tcp_facts_mcp.py: a read-only MCP server over these files for Claude, VS Code or any MCP client; its first lines say how to add it. LICENSE-CODE: the Apache-2.0 licence of that server. pyproject.toml: lets uvx and pipx install the server with facts.jsonl and services.md from the repository as the command tcp-facts-mcp. Release assets, in the zip and on every release: MANIFEST.json (counts, dates and the sha256 of every file), HOW-TO.pdf (this how-to) and tcp-facts.mcpb (the one-click file for Claude Desktop).
 
 
 ## Dates and licence
 
-Built 2026-12-04. Best before 2027-01-03, 30 days on: after that date take a fresh copy. 103 of the 2642 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date and is checked again when it expires (availability after 30 days, API behaviour after 180, stable facts after 365) or earlier when a release note, a new revision of the service description or a changed documentation page asks for it. Prices are not part of the dataset: the live price API is the source of truth before any quote.
+Built 2026-12-04. Best before 2027-01-03, 30 days on: after that date take a fresh copy. 103 of the 2665 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date and is checked again when it expires (availability after 30 days, API behaviour after 180, stable facts after 365) or earlier when a release note, a new revision of the service description or a changed documentation page asks for it. Prices are not part of the dataset: the live price API is the source of truth before any quote.
 
 Dataset: TCP Facts, github.com/shimoza/tcp-facts.
 

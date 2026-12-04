@@ -1,0 +1,31 @@
+# TCP Facts MCP server: lets uvx and pipx install tcp_facts_mcp.py with its data from this repository.
+#   uvx --from git+https://github.com/shimoza/tcp-facts tcp-facts-mcp
+# The file runs without it too: python3 tcp_facts_mcp.py
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcp-facts-mcp"
+version = "2026.12.4"
+description = "MCP server with checked facts about T Cloud Public (TCP) for Claude and any MCP client. Unofficial. CC BY 4.0."
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["mcp", "t-cloud-public", "facts"]
+
+[project.urls]
+Homepage = "https://github.com/shimoza/tcp-facts"
+Issues = "https://github.com/shimoza/tcp-facts/issues"
+
+[project.scripts]
+tcp-facts-mcp = "tcp_facts.tcp_facts_mcp:main"
+
+[tool.setuptools]
+packages = ["tcp_facts"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+tcp_facts = "."
+
+[tool.setuptools.package-data]
+tcp_facts = ["facts.jsonl", "services.md"]
