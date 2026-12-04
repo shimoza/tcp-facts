@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: iam
+# TCP Facts 2026-12-04: iam
 
 - A third tenant that the agency does not trust is refused: an agency in a TCP test tenant trusting a TCP test tenant answered 400 AssumeFrom domain is not trusted to an assume_role token request from a TCP test tenant, while the same request from a TCP test tenant got 201 (POST /v3/auth/tokens, eu-de, 2026-11-27). (KB-22QD, V3 live, checked 2026-11-27)
 - Moving a resource to another enterprise project does not change the resource itself, but it changes who can access it when access is granted per enterprise project: a user who holds permissions only for the source enterprise project can lose access after the move. (KB-27UC, V1 docs, checked 2026-09-25)
@@ -146,6 +146,7 @@
 - OIDC identity federation on TCP needs four calls in order: PUT /v3/OS-FEDERATION/identity_providers/{name}, PUT /v3/OS-FEDERATION/mappings/{id}, PUT /v3/OS-FEDERATION/identity_providers/{name}/protocols/oidc, then POST /v3.0/OS-FEDERATION/identity-providers/{name}/openid-connect-config. Skipping the protocol call makes the final call return 404 IAM.0004, "Could not find federated protocol oidc". (KB-REQO, V3 live, checked 2026-08-27)
 - Signing a TCP API request needs both halves of the pair: the access key ID (AK) identifies the IAM user and travels in the signed request, while the secret access key (SK) is the secret that produces the signature. (KB-RGQ3, V1 docs, checked 2026-09-25)
 - POST /v3/auth/tokens on the IAM endpoint returns the token in the X-Subject-Token response header. Later API calls send that value in the X-Auth-Token request header. (KB-S4NP, V3 live, checked 2026-07-29)
+- GET /v3/auth/domains with a tenant's token returns its account (domain) id and full name in the form OTC followed by digits, the name the TCP console shows as tenant. (KB-SGLD, V3 live, checked 2026-12-03)
 - T Cloud Public (TCP) supports multi-factor authentication in Identity and Access Management (IAM): users bind a virtual MFA device, an app that generates 6-digit TOTP codes, and login protection asks for an MFA, SMS or email code after the password. Token requests that combine password and TOTP were tested live (KB-NCCP). (KB-TFIN, V1 docs, checked 2026-10-11)
 - Enabling the Config/RMS resource recorder takes two steps in order: an IAM agency trusted to the service account op_svc_rms is created first, then the tracker-config call turns the recorder on. (KB-TIBM, V3 live, checked 2026-07-17)
 - An inline policy in POST /v3.0/OS-CREDENTIAL/securitytokens with method token did not narrow the credential on non-OBS APIs: a policy allowing only VPC get and list still let the temporary AK/SK of a Tenant Guest group list EVS, IMS, ELB v3, RDS, CCE, SMN, CES, LTS, CTS, DNS and RMS. (KB-TLN2, V3 live, checked 2026-10-26)

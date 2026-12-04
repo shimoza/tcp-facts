@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: cce
+# TCP Facts 2026-12-04: cce
 
 - Cloud Container Engine and Cloud Container Engine Turbo (CCE, CCE Turbo) provide managed Kubernetes clusters in which the customer runs, manages and monitors containers, with the compute, storage and network resources reserved on T Cloud Public (TCP). CCE Turbo adds passthrough networking (Cloud Native 2.0) and better scheduling compared with CCE Standard; the preassembled cluster flavors hold up to 50, 200, 1,000 or 2,000 nodes, among them a high-availability flavor. The Regions and Endpoints page lists API endpoints for CCE in eu-de and eu-nl. (KB-22XD, V0 recheck due, contract, checked 2026-10-14)
 - A new CCE cluster comes with 17 storage classes, among them `csi-disk`, `csi-nas`, `csi-obs`, `csi-sfsturbo` and older flexvolume ones, and none of them carries the `storageclass.kubernetes.io/is-default-class` annotation. A PersistentVolumeClaim that does not name a class stays Pending. (KB-27TG, V3 live, checked 2026-09-16)
@@ -17,7 +17,7 @@
 - A live price API query for cce returned only s1 and s2 cluster management items, with no line for the Turbo variant. (KB-3UFL, V3 live, checked 2026-11-30)
 - CCE publishes https://<cluster-uid>.cce.eu-de.otc.t-systems.com in status.endpoints as external_otc. The name resolves to the platform API gateway and serves a valid certificate even when no elastic IP is bound to the cluster API. (KB-4Z2W, V3 live, checked 2026-09-16)
 - GET /api/v3/clusterupgradepaths on the CCE endpoint needs no cluster id and returns the upgrade targets per cluster version and platform version, a call the CCE API reference in the docs mirror does not list. On 2026-09-25 it offered v1.30 clusters on platform version cce.14.70 or cce.14.72 an upgrade to v1.31.14-r32, and older v1.30 platform versions only the patch v1.30.14-r72. (KB-5BJH, V4 kept live, checked 2026-11-28)
-- A CCE Service of type LoadBalancer on an existing shared ELB (annotations kubernetes.io/elb.class union and kubernetes.io/elb.id) fails with 409 ELB.8907 when the ELB already has a listener on the Service port; after that listener is deleted the controller retries with back-off, and deleting and recreating the Service made it create listener k8s_TCP_443 with the node port as member within about ten seconds. (KB-5DWJ, V3 live, checked 2026-11-30)
+- A CCE Service of type LoadBalancer on an existing shared ELB (annotations kubernetes.io/elb.class union and kubernetes.io/elb.id) fails with 409 ELB.8907 when the ELB already has a listener on the Service port. Deleting that listener did not heal the Service within about 4 minutes; deleting and recreating the Service made the controller create listener k8s_TCP_443 (event EnsuredLoadBalancer) within about 8 seconds. (KB-5DWJ, V3 live, checked 2026-11-30)
 - CCE nodes join a cluster with no internet egress, because bootstrap and add-ons come from internal endpoints. A pod pulling an image from a public registry then stays in ImagePullBackOff. One NAT gateway with an SNAT rule covers the whole node subnet. (KB-5IOB, V0 recheck due, live, checked 2026-08-18)
 - The CCE Kubernetes version policy lists v1.31 to v1.35 as in commercial use, with end of service in June 2027 for v1.31, October 2027 for v1.32, March 2028 for v1.33, July 2028 for v1.34 and October 2028 for v1.35. v1.30 reached end of service in November 2026 and v1.29 in June 2026. (KB-5TID, V1 docs, checked 2026-11-28)
 - A CCE cluster with container_network_type overlay_l2 rejects an Ubuntu 22.04 node pool on versions v1.31 through v1.34 with 403 CCE.01403001, "Not support Ubuntu 22.04 in overlay_l2 cluster". EulerOS 2.9 and HCE OS 2.0 are accepted there, spelled that way in the API body. (KB-6O6J, V3 live, checked 2026-09-16)

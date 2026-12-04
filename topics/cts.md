@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: cts
+# TCP Facts 2026-12-04: cts
 
 - In the reaction chain the FunctionGraph agency trusted to op_svc_cff needs a role on the project: without the VPC FullAccess grant the function did not release the EIP, which still answered 200 six minutes after its create; with the grant it was gone within 21 seconds. (KB-25QV, V3 live, checked 2026-11-25)
 - If a T Cloud Public (TCP) account is in arrears, Cloud Trace Service (CTS) still receives operation records but retains them for 7 days only. The only action possible on trackers is to delete them. (KB-2Q77, V1 docs, checked 2026-11-28)
@@ -24,6 +24,7 @@
 - CTS system traces are read with GET /v3/{project_id}/traces, using trace_type=system, limit, from and to as epoch milliseconds, and resource_id to filter a single resource. (KB-AK3I, V3 live, checked 2026-07-31)
 - A CTS system tracker created with POST /v3/{project_id}/tracker, obs_info of an existing bucket and is_support_validate true wrote its first trace file under CloudTraces/eu-de/YYYY/MM/DD/system/CTS/ and its first digest file under CloudTraces/eu-de/YYYY/MM/DD/system/Digest/CTS/ about two minutes after the create (eu-de, 2026-11-25). DELETE /v3/{project_id}/trackers?tracker_name=system removes it (204). (KB-ATMK, V3 live, checked 2026-11-25)
 - A CTS system tracker created with is_lts_enabled true and no obs_info (201) creates the LTS log group CTS with the stream system-trace and a retention of 7 days (eu-de, 2026-11-25). (KB-AVMH, V3 live, checked 2026-11-25)
+- CTS on T Cloud Public (TCP) eu-de accepts only the system tracker: POST /v3/{project_id}/tracker with tracker_type data and a data_bucket answered 400 CTS.0202 'Tracker tracker_type must be either system.' Object reads and writes of a bucket are not traced by CTS; OBS bucket access logging (PUT ?logging with a target bucket that grants the LogDelivery group WRITE and READ_ACP) is the way to record them and was accepted with 200. (KB-BW3M, V3 live, checked 2026-12-03)
 - On 2026-11-25 a TCP test tenant had no CTS tracker in eu-de: GET /v3/{project_id}/trackers returned an empty list. A tenant does not come with a tracker set up. (KB-E6LU, V3 live, checked 2026-11-25)
 - An OBS setBucketPolicy call became visible in the CTS trace query about two to three minutes after it happened: the query returned nothing at first and the trace after a little over two minutes of polling every 30 seconds. (KB-FYVH, V3 live, checked 2026-09-23)
 - Cloud Trace Service keeps traces queryable through its API for 7 days in eu-de. An event older than that returns no trace, and is readable later only if an authorized OBS transfer or an enabled LTS forwarding was already active when the event happened. (KB-GJKP, V3 live, checked 2026-07-31)

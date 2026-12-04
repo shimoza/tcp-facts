@@ -2,15 +2,15 @@
  "dataset": "TCP Facts",
  "facts": {
   "counted_by": "jq -s 'map(select(.id)) | length' facts.jsonl",
-  "value": 2572
+  "value": 2643
  },
  "facts_recheck_due": {
   "counted_by": "jq -s 'map(select(.recheck_due)) | length' facts.jsonl",
-  "value": 267
+  "value": 262
  },
  "facts_tested_live": {
   "counted_by": "jq -s 'map(select(.grade == \"live\")) | length' facts.jsonl",
-  "value": 1634
+  "value": 1690
  },
  "facts_weekly_check": {
   "counted_by": "jq -s 'map(select(.level == \"V4\")) | length' facts.jsonl",
@@ -26,7 +26,7 @@
  },
  "released": {
   "counted_by": "jq -r 'select(.dataset) | .date' facts.jsonl",
-  "value": "2026-12-02"
+  "value": "2026-12-04"
  },
  "service_description": "18.11.2026",
  "services_covered": {

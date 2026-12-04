@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: cbr
+# TCP Facts 2026-12-04: cbr
 
 - A crash-consistent restore of a Windows ECS backed up during continuous writes contained one truncated file out of 37, while a comparison run with writes stopped and the volume cache flushed before the backup contained zero damaged files out of 57. (KB-3PZR, V3 live, checked 2026-09-02)
 - Creating a CBR vault with consistent_level app_consistent returns HTTP 400 with error code BackupService.6126, while crash_consistent returns 200. The API enum accepts both values. Checked on a vault with object_type server. (KB-3T3I, V3 live, checked 2026-09-02)
@@ -53,7 +53,9 @@
 - A server restored from a CBR backup into another project comes up without the security group bindings, resource tags and volume names of the original. Those attributes have to be set again on the restored server. (KB-RY24, V0 recheck due, live, checked 2026-02-04)
 - A CBR backup of a Windows Server 2022 ECS taken while the guest wrote continuously to the NTFS system disk restored to a machine that booted, reported the dirty bit as NOT Dirty, logged a healthy volume event and passed a read-only chkdsk. (KB-SPKE, V3 live, checked 2026-09-02)
 - A CBR vault can be shrunk: PUT /v3/{project_id}/vaults/{vault_id} with {"vault":{"billing":{"size":300}}} returned 200, the vault reported 300 GB at once and the existing backups stayed intact. The new size has to stay above billing.used. (KB-TWYK, V3 live, checked 2026-09-17)
+- Full manual CBR backups of two stopped ECS (140 GB and 340 GB of disks), started at the same time with one POST /v3/{project_id}/checkpoints each into a server vault, both became available in about 12 minutes. (KB-VBER, V3 live, checked 2026-12-02)
 - A cloud server backup of Cloud Backup and Recovery (CBR) on T Cloud Public (TCP) covers a maximum of 10 shared disks. A backup of selected disks must be restored as a whole. The documentation advises against backing up a server with a disk larger than 4 TB. (KB-WHJW, V1 docs, checked 2026-11-28)
+- A CBR server backup listed with GET /v3/{project_id}/backups?vault_id=ID comes without its children (volume backups); GET /v3/{project_id}/backups/{backup_id} shows them with resource_id = volume id, status and size. (KB-WRIK, V3 live, checked 2026-12-02)
 - A full manual CBR backup of a stopped ECS with 350 GB of disks (100 GB system, 250 GB data) took 9 min (checkpoint to available); a soft os-stop of the Windows ECS reached SHUTOFF in about 60 s. (KB-X3RL, V3 live, checked 2026-11-27)
 - A vault of Cloud Backup and Recovery (CBR) on T Cloud Public (TCP) can hold a maximum of 256 resources and can be linked to only one backup policy and one replication policy. A maximum of 32 backup policies and 32 replication policies can be created. (KB-X5GF, V1 docs, checked 2026-11-28)
 - Cloud disk backups of Cloud Backup and Recovery (CBR) on T Cloud Public (TCP) cannot be replicated to another region. Only ECS backups that contain system disk data and are Available can be replicated. A replica cannot be replicated again. (KB-XN6V, V1 docs, checked 2026-11-28)

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: ims
+# TCP Facts 2026-12-04: ims
 
 - A private image is removed with DELETE /v2/images/{image_id} on the Glance-compatible IMS surface in eu-de, which answers HTTP 204. (KB-23TF, V3 live, checked 2026-06-12)
 - On 2026-11-20 all 144 public images listed by GET /v2/cloudimages?__imagetype=gold in eu-de had virtual_env_type FusionCompute (141) or Ironic (3), and none carried a __support_xen tag; 97 carried __support_kvm true. (KB-26KI, V3 live, checked 2026-11-20)
@@ -130,7 +130,7 @@
 - A private system disk image of a running ECS (s3.medium.1, 10 GB SAS system disk, Ubuntu 24.04) was created with POST /v2/cloudimages/action and instance_id; the IMS job reached SUCCESS after about 167 seconds, without stopping the server. (KB-SZAS, V3 live, checked 2026-11-20)
 - A Windows Server 2019 Gen 2 VHDX prepared on Hyper-V with viostor Start 0 and viostor.sys in System32 drivers but only the DriverDatabase entries the virtio-win MSI writes lands in the Windows Recovery Environment on s7n.large.4 with no RDP answer. The same disk with added virt-v2v style DriverDatabase entries and unused CriticalDeviceDatabase keys boots. (KB-T453, V3 live, checked 2026-11-03)
 - When automatic configuration is enabled for the registration of an image file, IMS records the latest automatic change it made to a Linux image in /var/log/rainbow_modification_record.log. On a Windows image it restores the IDE driver, regenerates the mouse and keyboard registry keys and restores DHCP, so the OS gets its IP address by DHCP. (KB-T7QX, V1 docs, checked 2026-09-25)
-- The public virtio-win archive named in the IMS documentation answers scripted requests with an HTML bot-check page and HTTP 200, so a scripted MSI download gets HTML; a browser download works. (KB-TDHH, V3 live, checked 2026-11-03)
+- The public virtio-win archive named in the IMS documentation answers scripted requests with an HTML bot-check page and HTTP 200, so a scripted MSI download gets HTML; a browser download works. (KB-TDHH, V0 recheck due, live, checked 2026-11-03)
 - The WatchGuard FireboxV 12.12.4 VMDK imported into IMS boots to the 'WatchGuard-Firebox login:' prompt on c7n.large.2 in eu-de-01 once the image carries hw_disk_bus ide: the system disk then shows as /dev/hda in the ECS API and as /dev/sda in the guest, which is one of the root devices the Fireware initrd accepts (sda, hda, xvda, nvme0n1, not vda). (KB-THMW, V3 live, checked 2026-11-11)
 - IMS refuses the direct import of a fixed VHD system disk file of 161061274112 bytes (150 GB virtual) at once with HTTP 400 IMG.0059 (size of the image file exceeds the maximum allowed), while dynamic VHDX files with a 200 GB virtual size and a 10 GB file passed; the 128 GB limit is checked on the file size. (KB-TPDJ, V3 live, checked 2026-11-11)
 - A vendor appliance image published as a KVM or OpenStack x86-64 build imports through IMS and boots on TCP. (KB-TSYG, V3 live, checked 2026-07-23)

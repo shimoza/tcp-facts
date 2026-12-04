@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-02. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-01. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-02: gpu
+# TCP Facts 2026-12-04: gpu
 
 - On 2026-11-10 a g7v.2xlarge.8 ECS from Enterprise_Windows-Server_2022_STD_amd64_uefi_prev in eu-de came up with the same NVIDIA driver 539.72 (CUDA 12.2) as the Windows Server 2025 _prev image, the A40-8Q in WDDM mode with 8192 MiB, and with the RDP GPU policies set by user_data the RDP session desktop (dwm, explorer) ran on the GPU. (KB-27DP, V3 live, checked 2026-11-10)
 - The ECS documentation says G6, G7 and G7v ECS from a public image carry the NVIDIA GRID driver and the GRID licence has to be bought and configured by the customer; live on 2026-11-10 a g7v.2xlarge.8 from the Windows Server 2022 and 2025 _prev public images showed License Status Licensed (NVIDIA RTX Virtual Workstation) with a one-day lease and no licence set up by the user (KB-RHYN, KB-B7IL). An imported customer image is not covered by that observation. (KB-2DTS, V1 docs, checked 2026-10-21)
@@ -37,6 +37,7 @@
 - NVIDIA vGPU shares the processing cycles of a physical GPU between its time-sliced vGPUs; the default best effort scheduler lets a graphics-heavy VM slow graphics-light VMs on the same GPU, while equal share and fixed share cap each vGPU. Only the frame buffer is fixed per VM. (KB-JHRI, V1 docs, checked 2026-11-27)
 - The p5s flavor carries H100 PCIe cards, a different GPU topology from the p5e H100 NVL flavors. (KB-JLBD, V3 live, checked 2026-09-25)
 - p5e.40xlarge.12 provides eight H100 NVL cards of 94 GB, wired as NVLink bridge pairs with no NVSwitch fabric, so cross-pair traffic falls back to PCIe. nvidia-fabricmanager installs but its unit fails to start and leaves a broken systemd unit behind. (KB-JRCC, V3 live, checked 2026-05-07)
+- On 2026-12-04 in eu-de the eight Windows Server 2022 and 2025 STD gold images (bios and uefi, latest and prev) carry both __support_kvm_gpu_type_t4_pi2 and __support_gpu_l4, so they fit pi2 (T4) and pi5e (L4) flavors; pi2.2xlarge.4 and pi5e.2xlarge.4 read normal in eu-de-01 and eu-de-03. (KB-JWWW, V3 live, checked 2026-12-04)
 - Reserved terms of 12, 24 and 36 months are offered for the GPU flavor p5e.10xlarge.12 in eu-de, each also as an upfront-payment variant. The service description rev. 18.11.2026 adds that p5s, p5e and p6e flavors are offered only on request. (KB-KWII, V2 contract, checked 2026-11-28)
 - NVIDIA: the A40-8Q, A40-16Q and A40-24Q vGPU types have 8192, 16384 and 24576 MB of frame buffer for the whole VM; all sessions of a session host share it. Q-series vGPUs need a vWS licence, one per VM. The vApps licence, which NVIDIA names for RDSH and other session-based solutions, belongs to A-series vGPUs and is counted per concurrent user. The licensing guide does not say how many session users one vWS licence on a Q-series vGPU covers. (KB-L7WQ, V1 docs, checked 2026-11-12)
 - In eu-de on 2026-09-25, p2s.16xlarge.8 (eight V100 of 32 GB, 64 vCPU, 512 GB RAM, end announced for 31.12.2026) and pi5e.24xlarge.4 (six L4 of 24 GB, 96 vCPU, 384 GB RAM) are orderable and take Windows Server images, so g7.12xlarge.8 (one A40 of 48 GB) is not the largest Windows-capable GPU flavor. g6.20xlarge.7 still offers two T4, 80 vCPU and 560 GB RAM. (KB-NIV7, V3 live, checked 2026-11-28)
@@ -55,5 +56,6 @@
 - None of the 144 public images in eu-de on 2026-11-28 mentions Docker, containerd, Podman, a container runtime or the NVIDIA Container Toolkit in its name or description. On 2026-09-25 the same held for 139 images. (KB-WCSR, V3 live, checked 2026-11-28)
 - The ECS user guide says a GPU driver has to be installed before a GPU-accelerated ECS is used, that a P-series ECS from a Windows public image has a Tesla driver installed by default and that one from a Linux public image has none and needs the driver installed after creation. (KB-WYE4, V1 docs, checked 2026-09-25)
 - pi-series GPU flavors under Windows expose the card in TCC mode, so CUDA compute runs but a GPU-rendered desktop does not. (KB-XAD4, V3 live, checked 2026-06-11)
+- On 2026-12-04 the GPU flavor pi5e.2xlarge.4 (one NVIDIA L4) read normal in eu-de-01 and eu-de-03 on a TCP test tenant in eu-de. (KB-Y6NU, V3 live, checked 2026-12-04)
 - Five stop and start cycles of a g7v.2xlarge.8 Windows Server 2022 ECS in eu-de-01 on 2026-11-12 night all succeeded: a soft stop reached SHUTOFF in 12 s (44 s the first time), a start reached ACTIVE in 12 to 13 s, and the guest reported a licensed A40-8Q vGPU 126 to 151 s after the start call; g7v.2xlarge.8 and g7v.4xlarge.8 read normal before every start. (KB-YBTN, V3 live, checked 2026-11-12)
 - On GPU passthrough instances under Windows Server, the NVIDIA R570 branch driver 573.48 works, while 580.88 and 596.36 produce Code 43. That branch tops out at CUDA 12.8. (KB-Z2DO, V3 live, checked 2026-06-11)
