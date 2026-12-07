@@ -43,7 +43,7 @@ Released 2026-12-07. Licence: the facts are CC BY 4.0 (LICENSE); the code, tcp_f
 
 Attach facts.md to any assistant (ChatGPT, Claude, Gemini, Copilot or a local model) and type `Use the attached TCP Facts. Answer: <your question>`. The file carries its own rules in its first lines. For one topic only, take its file from topics/.
 
-Build of 2026-12-07 06:01 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
+Build of 2026-12-07 06:12 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
 
 2693 checked facts about T Cloud Public (TCP) with the list of orderable services. Made to be dropped into any AI assistant. Prices are not part of the dataset: they come live from the public price API with --live.
 
