@@ -1,18 +1,18 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: mrs
+# TCP Facts 2026-12-07: mrs
 
-- HetuEngine 2.1.0 on MRS 3.5.0-LTS (Trino 399 base) ships a full Iceberg connector in plugin/hetu-iceberg with iceberg-core, iceberg-api, iceberg-parquet, iceberg-orc and iceberg-hive-metastore 1.4.1, alongside Delta Lake and Hudi connectors and connectors for clickhouse, elasticsearch, hbase, mysql, oracle and postgresql. (KB-22JC, V0 recheck due, live, checked 2026-07-28)
+- HetuEngine 2.1.0 on MRS 3.5.0-LTS (Trino 399 base) ships a full Iceberg connector in plugin/hetu-iceberg with iceberg-core, iceberg-api, iceberg-parquet, iceberg-orc and iceberg-hive-metastore 1.4.1, alongside Delta Lake and Hudi connectors and connectors for clickhouse, elasticsearch, hbase, mysql, oracle and postgresql. (KB-22JC, V3 live, checked 2026-12-05)
 - POST /web/api/v2/clusters/1/services/{name}/commands/start (also stop and restart) with an empty JSON body returns HTTP 202 and a commandId. A second command issued while one is still running is refused with error code (08-4000031). (KB-2TO7, V3 live, checked 2026-07-28)
-- The MRS documentation lists Iceberg only in part: the user manual has an Iceberg component page while the component version table lists Hudi without Iceberg. A running MRS 3.5.0-LTS cluster carried Iceberg runtimes for Spark, HetuEngine and Impala on 2026-07-28. (KB-2X6J, V0 recheck due, live, checked 2026-07-28)
+- The MRS documentation lists Iceberg only in part: the user manual has an Iceberg component page while the component version table lists Hudi without Iceberg. A running MRS 3.5.0-LTS cluster carried Iceberg runtimes for Spark, HetuEngine and Impala on 2026-12-05. (KB-2X6J, V3 live, checked 2026-12-05)
 - On eu-de the MRS version that carries Iceberg rejects the external_datasources parameter by name, and the MRS version that accepts external_datasources ships no Iceberg jars. A durable external Hive metastore and an interactive SQL engine therefore do not run in one MRS cluster there. (KB-2XCG, V0 recheck due, live, checked 2026-07-30)
 - The MRS cluster manager API rejects a PUT that modifies the built-in admin account. (KB-2ZYC, V3 live, checked 2026-07-30)
 - The MRS cluster manager API rejects a description field that contains a comma when creating a role or a user. (KB-4AAX, V3 live, checked 2026-07-30)
@@ -40,6 +40,7 @@
 - A Ranger obs policy on MRS accepts only the access types read and write. The value list returns error 3022 with the text valid access types=[[read, write]]. (KB-AY4L, V3 live, checked 2026-07-30)
 - A shallow Iceberg partition spec on the same 1,152,000 rows produced 96 files of 12,000 rows, 0.3 MB total, 3.1 s to write and 5.5 s to roll up. Point lookups ran at the same speed as on the deep spec, because Iceberg prunes on column statistics as well as on partition paths. (KB-COHI, V3 live, checked 2026-07-28)
 - POST /v2/{project_id}/clusters returned 12000002 naming external_datasources when cluster_version was MRS 3.5.0-LTS, and accepted the same field on MRS 3.2.0-LTS.2 in eu-de. (KB-D7FX, V3 live, checked 2026-07-29)
+- MRS 3.5.0-LTS carries an Iceberg Spark runtime (iceberg-spark-runtime-3.3_2.12-1.4.1) on the Spark default classpath, and HetuEngine 2.1.0 on that version includes a hetu-iceberg Trino connector, so Iceberg support is already present on the cluster. (KB-DGAI, V3 live, checked 2026-12-05)
 - The body of POST /v1/hsconsole/datasource must be wrapped in a datasourceRequest object; an unwrapped body returns error 400001 reporting that datasourceRequest.datasourcename failed parameter verification. GET /v1/hsconsole/datasource/query lists the registered data sources and DELETE /v1/hsconsole/datasource/{name} removes one. (KB-DMK2, V3 live, checked 2026-07-28)
 - POST /v2/{project_id}/clusters in eu-de returned 12000092, Failed to get metadata of version, for cluster_version MRS 3.3.0-LTS.1, a version the API reference listed as current at that time. The same call accepted cluster_version MRS 3.5.0-LTS. (KB-DTTH, V3 live, checked 2026-07-29)
 - The HetuEngine HSConsole data source API (POST /v1/hsconsole/datasource) accepts type JDBC for an external relational catalog. The values MYSQL and RDS_MYSQL are rejected with HTTP 400 and the message datasourceRequest.type : Parameter verification failed. (KB-DY4O, V3 live, checked 2026-07-30)
@@ -120,11 +121,11 @@
 - MapReduce Service (MRS) 3.5.0-LTS on T Cloud Public (TCP) ships Flink 1.17.1, HBase 2.4.14, Hudi 0.15.0, Kafka 2.12-3.6.1 and ClickHouse 23.3.2.37. Hive stays at 3.1.0 and ZooKeeper is 3.8.1. (KB-X5NW, V1 docs, checked 2026-11-28)
 - Each MRS node group accepts only a subset of flavors. On MRS 3.5.0-LTS in eu-de master_node_default_group accepted m3.2xlarge.8.linux.mrs and c4.4xlarge.4.linux.mrs and rejected every 16 GiB and 32 GiB flavor tried; core_node_analysis_group accepted only c4.4xlarge.4.linux.mrs out of six. (KB-X5PJ, V3 live, checked 2026-07-29)
 - On MRS 3.5.0-LTS Spark with an Iceberg warehouse on OBS the five Iceberg maintenance procedures rewrite_data_files, rewrite_manifests, expire_snapshots, rewrite_position_delete_files and remove_orphan_files all run successfully. (KB-XBDB, V3 live, checked 2026-07-30)
-- MRS 3.5.0-LTS ships Spark 3.3.1 with the vendor-built Iceberg runtime iceberg-spark-runtime-3.3_2.12-1.4.1-h0.cbu.mrs.350.r11.jar on the default classpath, in the Spark client jars, the shared Spark directory and the JobGateway job jars, so Iceberg jobs run with no --jars argument. (KB-XIWQ, V0 recheck due, live, checked 2026-07-28)
+- MRS 3.5.0-LTS ships Spark 3.3.1 with the vendor-built Iceberg runtime iceberg-spark-runtime-3.3_2.12-1.4.1-h0.cbu.mrs.350.r11.jar on the default classpath, in the Spark client jars, the shared Spark directory and the JobGateway job jars, so Iceberg jobs run with no --jars argument. (KB-XIWQ, V3 live, checked 2026-12-05)
 - The first kinit of a newly created MRS Manager user forces a password change, so old password and new password are both supplied at that first login. (KB-XKVV, V3 live, checked 2026-07-30)
 - On a Kerberos-secured MRS cluster the built-in admin identity carries only the ficommon group and the Manager_administrator_180 role, so Spark jobs fail with ACL check failed on root.default and Hive access fails with Permission denied on /user/hive. (KB-YJJP, V3 live, checked 2026-07-30)
 - The HetuEngine coordinator runs in a YARN container as user omm, so connector configuration files need read and traverse rights for omm on every node. Where they lack them, the scanner logs Invalid configuration property and reports the file as missing although it is present. (KB-YWYI, V3 live, checked 2026-07-30)
-- The MRS cluster create call accepted cluster_version MRS 3.5.0-LTS and rejected MRS 3.3.0-LTS.1, a value listed in the API reference. (KB-Z3UG, V0 recheck due, live, checked 2026-07-28)
+- The MRS cluster create call accepted cluster_version MRS 3.5.0-LTS and rejected MRS 3.3.0-LTS.1, a value listed in the API reference. (KB-Z3UG, V3 live, checked 2026-12-05)
 - The MRS Manager REST API together with hetu-cli covers the full HetuEngine compute instance flow, so the steps can be scripted. (KB-ZIOE, V3 live, checked 2026-07-30)
 - On a secured MRS cluster the Ranger role instances are listed with GET /web/api/v2/clusters/1/services/Ranger/instances on Manager port 28443, which returns role instances with numeric ids. A RangerAdmin instance is then reached through the Manager proxy on port 9022 under /component/Ranger/RangerAdmin/{instance_id}/{ranger_path}. (KB-ZODF, V3 live, checked 2026-07-30)
 - A user created through POST /permission/users on MRS Manager has to carry userType HM. The values HumanMachine and Machine-Machine are rejected with 12-4000013 Invalid user type. (KB-ZVIB, V3 live, checked 2026-07-30)

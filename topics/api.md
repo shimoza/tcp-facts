@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: api
+# TCP Facts 2026-12-07: api
 
 - The enterprise project quota is 100 per account, readable with GET /quotas on the EPS endpoint. (KB-263E, V3 live, checked 2026-06-03)
 - In eu-de the tag calls POST /v1/{project_id}/cloudservers/{id}/tags/action, POST /v2/{project_id}/cloudvolumes/{id}/tags/action, POST /v2.0/{project_id}/vpcs/{id}/tags, POST /v2.0/{project_id}/subnets/{id}/tags and POST /v2/{project_id}/images/{id}/tags all answer 204 with the lab key of a test tenant. (KB-2KUG, V3 live, checked 2026-11-19)
@@ -17,7 +17,7 @@
 - Config (RMS) answers on rms.eu-de.otc.t-systems.com. GET /v1/resource-manager/domains/{domain_id}/all-resources returns a domain-wide inventory including tags and the enterprise project id, and /all-resources/summary returns counts per provider, type and region. Both need a domain-scoped token. (KB-535D, V3 live, checked 2026-07-17)
 - The canonical request ends with the SHA-256 hex digest of the request body. A request sent without a body uses the digest of the empty string in that position. (KB-66EU, V3 live, checked 2026-09-25)
 - In a list query, limit=200 caps the page size rather than the number of matching records, so a full page of 200 means at least 200 records exist. (KB-6G5Y, V3 live, checked 2026-09-02)
-- An existing resource is moved into an enterprise project with POST /v1.0/enterprise-projects/{id}/resources-migrate, which answers 204; id 0 moves it back to the default project. The result is visible through POST /{id}/resources/filter. (KB-6OP2, V0 recheck due, live, checked 2026-06-03)
+- An existing resource is moved into an enterprise project with POST /v1.0/enterprise-projects/{id}/resources-migrate, which answers 204; id 0 moves it back to the default project. The result is visible through POST /{id}/resources/filter. (KB-6OP2, V3 live, checked 2026-06-03)
 - The vendor's per-service Python SDK clients fail with region lookup errors when they are pointed at eu-de, because eu-de is missing from the region list those clients ship with. (KB-7LDG, V3 live, checked 2026-09-25)
 - Quota reads on eu-de: GET /v3/{project_id}/elb/quotas, /autoscaling-api/v1/{project_id}/quotas, /v2/{project_id}/os-quota-sets/{project_id} of sfs and /v3.0/OS-QUOTA/projects/{project_id} of iam answer 200, while /v2.0/quotas of nat, /v3/{project_id}/quotas of cbr and /v2/quotas of dns answer 404 APIGW.0101. (KB-C36H, V4 kept live, checked 2026-11-04)
 - On 2026-09-25 a signed POST with an empty body reached request validation, not authentication, on ECS, VPC, EVS, RDS, ELB, CBR, CES, SMN, WAF, VPCEP, VPN, NAT and IMS in eu-de: each answered its own HTTP 400 error and none answered 401. The DRS job list and the KMS key list, both POST calls, answered 200, and signed creates and deletes on CES, WAF, VPC, ELB and ECS succeeded the same day. (KB-DK5M, V3 live, checked 2026-09-25)
@@ -39,14 +39,14 @@
 - Timestamp formats differ per service in listings: CCE returns "2026-09-16 16:14:34.249535 +0000 UTC", RDS "2026-09-13T14:13:41+0000", EIP create_time "2026-09-02 09:10:06" and VPC "2026-04-14T13:10:40" without a zone. (KB-POCS, V3 live, checked 2026-09-17)
 - The TCP API gateway distinguishes two 404 texts: "method X not found" means the path is registered with other methods only, "has not been published in the environment" means the path is unknown. /v2/zones/{id}/dnssec/enable, /rotate, /keys and /v2.1/zones/{id}/dnssec returned the second. (KB-Q4H2, V3 live, checked 2026-09-10)
 - In the canonical request of an SDK-HMAC-SHA256 signature the URL path is percent-encoded segment by segment and ends with a trailing slash, and the query parameters are sorted by name. (KB-R3TW, V3 live, checked 2026-09-23)
-- Setting the endpoint explicitly with .with_endpoint() and the service host under eu-de.otc.t-systems.com works for the ECS, VPC, RDS, EVS and DRS clients of the huaweicloudsdkcore-based SDK. (KB-RGV4, V0 recheck due, live, checked 2026-02-04)
+- Setting the endpoint explicitly with .with_endpoint() and the service host under eu-de.otc.t-systems.com works for the ECS, VPC, RDS, EVS and DRS clients of the huaweicloudsdkcore-based SDK. (KB-RGV4, V3 live, checked 2026-02-04)
 - In otcextensions 0.32.29 the service list registers drs, vpn (Classic VPN, v2) and evpn (Enterprise VPN, v5), but their proxy modules are empty stubs without resource methods, so DRS and VPN still have to be called as raw signed REST requests. (KB-ROZI, V1 docs, checked 2026-09-25)
-- GET /providers on the EPS API reports an unreliable total_count under a small limit: it returned 4 with limit=5 while the real total is 44 with limit=200. (KB-SPQQ, V0 recheck due, live, checked 2026-06-03)
+- GET /providers on the EPS API reports an unreliable total_count under a small limit: it returned 4 with limit=5 while the real total is 44 with limit=200. (KB-SPQQ, V3 live, checked 2026-06-03)
 - With code_type "inline" FunctionGraph expects base64 of the plain source file. A base64 zip is accepted at create and fails only at invoke with "failed to find module 'index' (invalid or missing encoding declaration)", which reads like a Python error. The Python runtime also wants the coding declaration on line 1. (KB-SQNC, V3 live, checked 2026-07-30)
 - A FunctionGraph function is deleted with its URN without the version: DELETE /v2/{project_id}/fgs/functions/{urn} with the suffix :latest returned 400 FSS.0400 Invalid parameter, and the same call with the URN cut before :latest returned 204 (eu-de, 2026-11-25). (KB-UNEM, V3 live, checked 2026-11-25)
 - The contractual availability date of a service is the date carried in the current service description revision. An API endpoint answering in a region is a separate signal from that contractual date. (KB-VEDO, V2 contract, checked 2026-11-28)
 - The TMS predefined-tag API uses the URI /v1.0/predefine_tags on tms.eu-de.otc.t-systems.com; the spelling predefined-tags returned 404 APIGW.0101. POST /v1.0/predefine_tags/action with action create or delete returns HTTP 204. (KB-WICU, V3 live, checked 2026-07-17)
-- The EPS v1.0 API in eu-de answers GET /v1.0/enterprise-projects with 200 and the keys enterprise_projects and total_count, POST with 201 carrying enterprise_project.id, GET and PUT on /{id} with 200, and POST /{id}/action with action enable or disable with 204. (KB-WMI3, V0 recheck due, live, checked 2026-06-02)
+- The EPS v1.0 API in eu-de answers GET /v1.0/enterprise-projects with 200 and the keys enterprise_projects and total_count, POST with 201 carrying enterprise_project.id, GET and PUT on /{id} with 200, and POST /{id}/action with action enable or disable with 204. (KB-WMI3, V3 live, checked 2026-06-02)
 - MRS Manager users, roles and groups can be scripted over https://<manager>:28443/web/api/v2/permission/ with HTTP basic auth. The request schemas are undocumented but readable on the node under /opt/Bigdata/om-server/apache-tomcat-*/webapps/web/WEB-INF/validate/. (KB-X6L3, V3 live, checked 2026-07-28)
 - With the lab key of a TCP test tenant, read-only list calls to ECS, EVS, VPC (VPCs, subnets, security groups, ports, publicips, bandwidths, peerings, route tables, quotas), NAT v2.0 and private NAT v3, VPN v5 gateways, IMS private images, CBR vaults and the OBS bucket list all answered on 2026-11-11 without a refusal. (KB-XECK, V0 recheck due, live, checked 2026-11-11)
 - The string to sign joins with newlines the literal SDK-HMAC-SHA256, the X-Sdk-Date value and the SHA-256 hex digest of the canonical request. The signature is HMAC-SHA256 over that string, keyed with the secret key itself. (KB-YYWK, V3 live, checked 2026-09-23)

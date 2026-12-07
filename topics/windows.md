@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: windows
+# TCP Facts 2026-12-07: windows
 
 - Microsoft: with Djoin.exe a computer joins an Active Directory domain without contacting a domain controller during the join: djoin /provision on a domain member creates the computer account and a base64 blob (with /machineOU for the target organisational unit), and djoin /requestODJ on the new machine applies it. (KB-2BU4, V1 docs, checked 2026-11-12)
 - Microsoft: the account lockout threshold policy applies to local and domain users but excludes the built-in Administrator account; Windows security baselines recommend a threshold of 10 invalid sign-in attempts, and a locked account stays unusable until an administrator resets it or the lockout duration expires. (KB-2DR5, V1 docs, checked 2026-11-24)
@@ -46,6 +46,7 @@
 - The German Windows Server 2019 evaluation updated to 17763.9487 (KB-QUEW), set on Hyper-V to the internal switch r31 with the static address 192.168.70.90/24, gateway and DNS .1 as the code 56 VMs of round 38 had, then exported, imported as a uefi private image and started on TCP s7n.large.4, got its VirtIO NIC up without any code 56 fix: Ethernet-Instanz 0 Up, DHCP address 192.168.70.90, gateway, DNS 100.125.4.25, problem devices 0 for 7 minutes. So the static address is not the cause; with the same steps the unpatched 17763.3650 failed (KB-4XGP) and the patched build works. (KB-PHVH, V3 live, checked 2026-11-25)
 - Two copies of one Windows Server 2019 domain member running at the same time on TCP (same name, other address) both keep a working secure channel until one of them changes the machine password. After the change, the copy that still holds the old password keeps its open channel only until it restarts; after the restart Test-ComputerSecureChannel is False and nltest /sc_query answers ERROR_ACCESS_DENIED. Run as SYSTEM from a startup task, nltest /sc_change_pwd changed the password while the channel worked, and Reset-ComputerMachinePassword answered access denied. (KB-QEO2, V3 live, checked 2026-11-18)
 - A German Windows Server 2019 evaluation (de-DE) updated on Hyper-V Gen 2 to 17763.9487 (CU 2026-11), DHCP only on Hyper-V, guide chapter 1 done, imported as a uefi private image and started on TCP s7n.large.4 got its VirtIO NIC up without any code 56 fix: netkvm Running, Ethernet-Instanz 0 Up, DHCP address, gateway and DNS 100.125.4.25, problem devices 0 for 6 minutes. The earlier code 56 VMs (KB-4XGP) were 17763.3650 without updates and had a static address set on Hyper-V, so either difference may be the cause. (KB-QUEW, V3 live, checked 2026-11-24)
+- After a hard stop of a Windows ECS, ntfs-3g refuses a read-write mount of its system partition (exit 14, unclean file system); a read-only mount works, and ntfsfix -d clears the dirty flag so a read-write mount passes. (KB-QZYP, V3 live, checked 2026-11-27)
 - A Windows Server 2022 ECS on s7n.xlarge.2 (BIOS image) exposes COM1 as the serial console: Cloudbase-Init logs there and lines a PowerShell script writes to COM1 with System.IO.Ports.SerialPort at 115200 appear in os-getConsoleOutput within a minute, which gives a result channel from a guest without network access to the session. (KB-SU4Y, V3 live, checked 2026-11-12)
 - A g7v.2xlarge.8 ECS from the Windows Server 2022 _prev public image with key_name in eu-de-01 (launched 11:38:34 UTC) had its encrypted Administrator password at the os-server-password call when read at 11:50 UTC, so Cloudbase-Init posts the password on that image as well. (KB-U2BF, V3 live, checked 2026-11-10)
 - On a fresh Windows Server 2022 ECS a scheduled task that ran Install-WindowsFeature AD-Domain-Services about 3 minutes after create, while Cloudbase-Init was still running, returned in 3 s without installing (state Available, no error shown); the same call about 10 minutes after create installed the role in 295 s, so role installs in first-boot automation need a check of InstallState and a retry. (KB-WPVI, V3 live, checked 2026-11-12)

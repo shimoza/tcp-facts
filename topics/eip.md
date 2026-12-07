@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: eip
+# TCP Facts 2026-12-07: eip
 
 - An EIP is ordered with POST /v1/{project_id}/publicips on vpc.eu-de.otc.t-systems.com, with publicip.type 5_bgp and a bandwidth object carrying size, share_type PER and charge_mode traffic. The call returns HTTP 200 and DELETE /v1/{project_id}/publicips/{publicip_id} returns HTTP 204. (KB-3OQ3, V3 live, checked 2026-07-17)
 - In the EIP list GET /v1/{project_id}/publicips an EIP bound to a load balancer shows status ELB with an empty port_id, and a VPN-bound one shows status VPN. Only port-bound EIPs show ACTIVE, and DOWN means unbound. (KB-4T6L, V3 live, checked 2026-09-17)
@@ -21,8 +21,10 @@
 - Elastic IP (EIP) provides static public IP addresses that connect resources such as Elastic Cloud Servers or load balancers with the internet, for inbound and outbound UDP, TCP and ICMP traffic. Outbound SMTP is opened on ports 465 and 587 only towards the Secure Mail Gateway, and the Mail BGP EIP type carries outbound SMTP on port 25. The Regions and Endpoints page lists EIP under the VPC API endpoints in eu-de and eu-nl. (KB-FQSW, V0 recheck due, contract, checked 2026-10-14)
 - Anti-DDoS (AD) protects the public IP addresses of the Elastic IP service against distributed denial-of-service attacks: it monitors the traffic from the internet to each EIP and restricts attack traffic once the thresholds set in the defense policy are exceeded. The documentation adds cleaning of network-layer and application-layer DDoS traffic, immediate alarms on a detected attack and monitoring reports. The Regions and Endpoints page lists API endpoints for Anti-DDoS in eu-de and eu-nl. (KB-HWYV, V0 recheck due, contract, checked 2026-10-14)
 - Public IP addresses on TCP register in the operator's address space (AS3320), so WHOIS and traceroute against a backend address show the operator even when a proxy on another provider fronts the service with a custom domain and certificate. (KB-HZEY, V1 docs, checked 2026-05-21)
+- On 2026-11-30 three German mailbox providers of one group answered 554 block listed on port 25 to one of two fresh 5_bgp addresses of eu-de and accepted the other one and both fresh 5_mailbgp addresses with 220; a fourth provider refused all four addresses with 554 bad reputation. The reverse DNS name of both EIP types was the same generic pattern ecs-A-B-C-D.reverse.open-telekom-cloud.com. The visible difference between the types was receiver reputation, not ports. (KB-ICJ4, V3 live, checked 2026-11-30)
 - A released EIP returns to the shared address pool and can be allocated to a different tenant. A DNS A record left pointing at that address then resolves to an address under another tenant's control. (KB-L2QZ, V1 docs, checked 2026-09-25)
 - Ordinary 5_bgp elastic IPs cannot be used for email services; the Mail BGP (5_mailbgp) type, assigned after the account administrator grants permission, is for outbound SMTP on port 25. Per the service description of 09.10.2026, ports 465 and 587 pass the central firewall only toward the Secure Mail Gateway Service, although the EIP user guide lists 25, 465 and 587 for Mail BGP. (KB-LU3H, V0 recheck due, contract, checked 2026-10-14)
+- On 2026-11-30 a TCP test tenant assigned EIPs of type 5_mailbgp through POST /v1/{project_id}/publicips and inside an ECS create (publicip.eip.iptype) with HTTP 200 and no extra permission step, although the EIP user guide says the account administrator must grant the permission for this type. (KB-MU5R, V3 live, checked 2026-11-30)
 - An elastic IP that is allocated and bound to nothing keeps billing until it is released: the service description bills the Elastic IP by the hour as an element of its own, separate from traffic, with no exception for an unbound address. (KB-MZEP, V0 recheck due, contract, checked 2026-10-14)
 - Resource tags on an EIP are written with POST /v2.0/{project_id}/publicips/{publicip_id}/tags/action carrying action create and a tags array, which returns HTTP 204. The same v2.0 tags/action shape works on vpcs/{vpc_id}. (KB-N44O, V3 live, checked 2026-07-17)
 - The elastic IP type, for example Mail BGP, is set when the EIP is assigned and stays fixed for the life of that EIP. (KB-OSK3, V1 docs, checked 2026-09-16)
@@ -30,4 +32,5 @@
 - An unbound EIP shows status DOWN and is released with DELETE /v1/{project_id}/publicips/{id} (204 on 2026-12-04, eu-de). An EIP attached to an ELB returned HTTP 409 on that call in an earlier test and stays protected. (KB-WUPQ, V3 live, checked 2026-12-04)
 - An elastic IP binds to a port, not to a server. The port id is read back from the created server in the field OS-EXT-IPS:port_id and passed to the bind call. (KB-XPLH, V3 live, checked 2026-08-18)
 - Internet egress on TCP is billed per GiB in tiers. The service description carries no flat bandwidth baseline for internet egress, and behaviour above a booked tier is not described. (KB-XQFT, V0 recheck due, contract, checked 2026-09-09)
+- On 2026-11-30 in eu-de outbound TCP connections to ports 25, 465 and 587 succeeded from Ubuntu ECS behind 5_bgp and behind 5_mailbgp addresses alike, both through a public NAT gateway SNAT rule and with the EIP bound to the server; Office 365 and Google answered the SMTP greeting and EHLO on 587 and 25, while a control to port 81 timed out. No mail port was blocked for either EIP type and none was limited to the Secure Mail Gateway. (KB-ZB2W, V3 live, checked 2026-11-30)
 - The console EIP bind dialog picks the target instance only, and the documentation describes no NIC selector for it, so on a multi-NIC ECS the receiving NIC is determined by binding through the API with an explicit port_id. (KB-ZUSQ, V1 docs, checked 2026-07-23)

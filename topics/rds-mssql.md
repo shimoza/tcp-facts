@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: rds-mssql
+# TCP Facts 2026-12-07: rds-mssql
 
 - Per Microsoft, a push subscription of SQL Server transactional replication needs on the subscriber only a login in db_owner of the subscription database with VIEW SERVER PERFORMANCE STATE, no sysadmin; every published table must have a primary key. Whether RDS for SQL Server on TCP accepts such a subscriber is neither documented nor tested. (KB-3SLL, V1 docs, checked 2026-11-28)
 - RDS for SQL Server supports instances joined to an AD domain, and the documentation marks that setup as not recommended. (KB-4SGC, V1 docs, checked 2026-08-25)
@@ -18,7 +18,7 @@
 - SQL Server 2022 Standard edition per Microsoft: log shipping yes, basic availability groups only (distributed and contained availability groups are Enterprise only), transactional replication yes, change data capture yes, buffer pool capped at 128 GB per instance. (KB-6443, V1 docs, checked 2026-11-28)
 - SQL Server on TCP runs through managed RDS for SQL Server with the licence included, through the customer's own licence on a Dedicated Host or Physical ECS (service description section 3.1.4.2), or through Managed Services, whose eu-de price list carries Custom MSSQL with Standard and Enterprise licence rows as of 2026-09-25. (KB-752O, V2 contract, checked 2026-11-28)
 - Restoring a manual backup of an RDS for SQL Server 2022 SE HA instance (one database of about 164 GB used, backup 32 GiB) into a new single instance of 840 GB with POST /v3/{project_id}/instances and restore_point type backup took 82 minutes to ACTIVE; tables, row counts, compatibility level and collation were identical and DBCC CHECKDB PHYSICAL_ONLY reported no errors. (KB-7FRW, V3 live, checked 2026-12-02)
-- In the RDS for SQL Server create call the collation is validated before the KMS key: a request with a bogus disk_encryption_id UUID returns DBS.200506 when the collation is valid and DBS.200005 when it is not, and the request is rejected before an instance is created. (KB-7IPK, V0 recheck due, live, checked 2026-05-22)
+- In the RDS for SQL Server create call the collation is validated before the KMS key: a request with a bogus disk_encryption_id UUID returns DBS.200506 when the collation is valid and DBS.200005 when it is not, and the request is rejected before an instance is created. (KB-7IPK, V3 live, checked 2026-05-22)
 - Backup and restore of an RDS for SQL Server instance through SSMS is not available. Backup runs through the managed service. (KB-ATOA, V1 docs, checked 2026-08-25)
 - Backup of an RDS for SQL Server instance on T Cloud Public (TCP) fails once the instance holds more than 500,000 tables. (KB-B54W, V1 docs, checked 2026-08-24)
 - RDS for SQL Server on TCP offers engine versions up to SQL Server 2022. (KB-BCY3, V4 kept live, checked 2026-11-28)
@@ -44,7 +44,7 @@
 - On a primary/standby RDS for SQL Server 2022 SE, databases made with CREATE DATABASE join the mirroring HA by themselves (FULL recovery, owner rdsadmin, SYNCHRONIZED); while RDS does this, API operations on the instance such as a password reset answer HTTP 409 DBS.200019 for about 15 minutes. (KB-LHIJ, V3 live, checked 2026-12-02)
 - On eu-de the DRS backup migration task type is driven from the console only; the public DRS API exposes no backup_migration job type. (KB-MEQU, V0 recheck due, live, checked 2026-05-20)
 - Per Microsoft, SQL Server 2022 BACKUP TO URL s3:// needs HTTPS with a certificate trusted by the OS (on Linux a CA file in a set folder), a credential SECRET = 'AccessKeyID:SecretKeyID' with ListBucket plus write (backup) or read (restore) rights, region default us-east-1 (BACKUP_OPTIONS), path or virtual host style; one URL holds at most 10,000 parts of 5 to 20 MB (about 200,000 MiB with MAXTRANSFERSIZE 20 MB, which needs COMPRESSION), up to 64 URLs per backup; a failed backup leaves uncommitted multipart parts in the bucket. (KB-N4ES, V1 docs, checked 2026-11-28)
-- The volume size of an RDS for SQL Server instance has to be a multiple of 10 GB; another value fails the create call with DBS.280266. (KB-NEKR, V0 recheck due, live, checked 2026-05-22)
+- The volume size of an RDS for SQL Server instance has to be a multiple of 10 GB; another value fails the create call with DBS.280266. (KB-NEKR, V3 live, checked 2026-05-22)
 - Overwrite Data set to Yes in a DRS backup migration disables HA on the destination RDS instance for the duration of the task and restores HA when the task ends. (KB-NGJR, V1 docs, checked 2026-11-28)
 - A source database with TDE enabled has to have database-level TDE turned off before DRS backup migration accepts it. (KB-NKEB, V1 docs, checked 2026-11-28)
 - On RDS for SQL Server 2022 SE rdsuser cannot set TRUSTWORTHY ON, so Service Broker between two databases of one instance fails with error 916 in the default setup; inside one database Service Broker, including an activation procedure, works. (KB-NOMM, V3 live, checked 2026-12-02)
@@ -66,8 +66,8 @@
 - SQL Server flavour keys in the RDS listing follow the form db.x1.<size>.<ratio>.<mode>.mssql, where mode is single, ha or rr. In that listing the hourly rate of an ha flavour was exactly twice the rate of the matching single flavour. (KB-SVWO, V3 live, checked 2026-06-01)
 - RDS for SQL Server in eu-de does not accept the instance collation Latin1_General_CI_AS_KS or German_PhoneBook_CI_AS. The create answers HTTP 500 DBS.200005 Server failure, the same answer as an invented collation, while the same body with Latin1_General_100_CI_AS is accepted. Of the _CI_AS_KS variants only Latin1_General_100_CI_AS_KS is in the advertised list. (KB-TAXN, V0 recheck due, live, checked 2026-10-14)
 - RDS for SQL Server on T Cloud Public (TCP) allows a maximum of 100 databases per instance. (KB-TQJT, V1 docs, checked 2026-08-24)
-- A DRS Backup Migration restore onto RDS for SQL Server keeps the collation of the source user database. In a 162 GiB restore the database arrived as Latin1_General_CI_AS on an instance whose server collation was Latin1_General_100_CI_AS_KS. (KB-TTWD, V0 recheck due, live, checked 2026-05-01)
-- RDS for SQL Server in eu-de offers Latin1_General_CI_AS as an instance collation: on 2026-08-24 it was both in the collation listing and accepted by the create call. (KB-UGZC, V0 recheck due, live, checked 2026-09-25)
+- A DRS Backup Migration restore onto RDS for SQL Server keeps the collation of the source user database. In a 162 GiB restore the database arrived as Latin1_General_CI_AS on an instance whose server collation was Latin1_General_100_CI_AS_KS. (KB-TTWD, V3 live, checked 2026-05-01)
+- RDS for SQL Server in eu-de offers Latin1_General_CI_AS as an instance collation: on 2026-08-24 it was both in the collation listing and accepted by the create call. (KB-UGZC, V4 kept live, checked 2026-12-05)
 - The TCP RDS for SQL Server constraints page lists Windows domain account login as supported for single and primary/standby instances. (KB-USTV, V1 docs, checked 2026-12-02)
 - DRS backup migration requires each backup file to hold exactly one database. A database whose backup is spread over several files is outside what the task accepts. (KB-W72N, V1 docs, checked 2026-11-28)
 - On RDS for SQL Server 2022 SE (2026-12-02) CLR is off by default (clr enabled = 0) and rdsuser cannot turn it on with sp_configure (Msg 15247) or RECONFIGURE (Msg 5812); the instance parameter 'clr enabled' turns it on (KB-FPWP). (KB-W7SN, V3 live, checked 2026-12-02)

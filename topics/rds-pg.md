@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: rds-pg
+# TCP Facts 2026-12-07: rds-pg
 
 - On RDS for PostgreSQL, session_replication_role is an instance-level parameter, so one change plus a configuration reload applies to every database on that instance. (KB-37XS, V3 live, checked 2026-02-04)
 - During a DRS sync into RDS for PostgreSQL the destination instance runs with session_replication_role set to replica, which suppresses foreign key enforcement and user-defined triggers. Enforcement resumes when the parameter is set back to origin. (KB-3ADW, V1 docs, checked 2026-09-25)
@@ -20,10 +20,11 @@
 - The DRS DDL-sync trigger function is SECURITY INVOKER: it writes to public.hwdrs_ddl_info as the user who runs the DDL, reads the table and takes ids from its sequence. The DRS procedure grants SELECT, INSERT and DELETE on the table, SELECT and USAGE on the sequence and EXECUTE on the function to PUBLIC; without such grants DDL by other users fails with permission denied. (KB-G7PE, V1 docs, checked 2026-09-25)
 - A CES metric query for an RDS for PostgreSQL node takes the node ID, not the instance ID, in the dimension dim.0=postgresql_instance_id,{node_id}. (KB-IZ5Q, V1 docs, checked 2026-09-25)
 - The API reference pages in the docs mirror name only RDS for PostgreSQL 13 (13.3 or later) and 14 (14.4 or later) as upgradable sources, while the user guide page on the console upgrade names 12.7 or later, 13.3 or later, 14.4 or later, 15.4 or later, 16 and 17, with targets up to 18. Both say OS restrictions exclude some instances and point to the list of available target versions (the available-version call, or the Major Version Upgrade page on the console). (KB-NGGJ, V1 docs, checked 2026-09-25)
-- On RDS for PostgreSQL the root account is not a full superuser. REASSIGN OWNED BY root TO another role returns the error 'permission denied to reassign objects'. Ownership can still be moved object by object with ALTER SCHEMA, ALTER TABLE and ALTER SEQUENCE ... OWNER TO. (KB-P6FC, V0 recheck due, live, checked 2026-02-04)
+- On RDS for PostgreSQL the root account is not a full superuser. REASSIGN OWNED BY root TO another role returns the error 'permission denied to reassign objects'. Ownership can still be moved object by object with ALTER SCHEMA, ALTER TABLE and ALTER SEQUENCE ... OWNER TO. (KB-P6FC, V3 live, checked 2026-12-05)
 - For RDS for PostgreSQL, disk encryption covers the instance disk. Backup files stored in OBS stay outside that encryption scope. (KB-PB6D, V1 docs, checked 2026-09-16)
 - In a live DRS migration into RDS for PostgreSQL on 2026-02-04 the job copied data and schemas but no roles, and schemas whose owning role was missing on the destination ended up owned by root. The DRS documentation lists users in the sync scope from PostgreSQL to RDS for PostgreSQL when the source account can read pg_authid and the destination account has CREATEROLE. (KB-TDGZ, V1 docs, checked 2026-09-25)
 - Iceberg catalog options on TCP, as tested: the MRS Hive Metastore (tables register with table_type ICEBERG and HetuEngine reads them), a JDBC catalog on RDS PostgreSQL when there is no MRS cluster, and a Hadoop catalog on OBS, which upstream Iceberg advises only for a single writer. (KB-UDT3, V3 live, checked 2026-07-28)
-- Tables replicated by DRS into RDS for PostgreSQL arrive on the destination with stale or missing planner statistics until ANALYZE is run against the destination database. (KB-XKBA, V0 recheck due, live, checked 2026-02-04)
+- ANALYZE can run on a DRS destination database while the DRS task is still syncing; it is a read-only metadata operation and the sync continues through it. (KB-WUQG, V3 live, checked 2026-12-05)
+- Tables replicated by DRS into RDS for PostgreSQL get planner statistics from autoanalyze on the destination without a manual ANALYZE. In a test with RDS for PostgreSQL 16, a 5000-row table read reltuples 5000 and last_autoanalyze set within seconds after the full load, while last_analyze was still empty. (KB-XKBA, V3 live, checked 2026-12-05)
 - A major version upgrade of RDS for PostgreSQL through the API runs GET /v3/{project_id}/instances/{instance_id}/major-version/available-version for the allowed targets, POST .../major-version/inspection with target_version for the pre-check, then POST .../major-version/upgrade. The upgrade needs a successful check report for the same source and target version made within the last seven days. (KB-XT4X, V1 docs, checked 2026-09-25)
 - POST .../major-version/upgrade also requires is_change_private_ip. With true the floating IP of the source instance moves to the new instance and statistics_collection_mode (before_change_private_ip or after_change_private_ip) becomes mandatory, with false the source keeps its IP and the new instance gets a new floating IP. (KB-YJPI, V1 docs, checked 2026-09-25)

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: dms
+# TCP Facts 2026-12-07: dms
 
 - When the disk usage of a DMS for Kafka instance reaches the capacity threshold of 95%, the policy Automatically delete deletes 10% of the earliest messages and keeps production and consumption running (data may be lost). The policy Stop production blocks new messages but keeps existing messages consumable. (KB-365E, V1 docs, checked 2026-11-28)
 - A single-node Kafka instance in DMS for Kafka on T Cloud Public (TCP) has one broker, supports only Kafka 2.7 and is meant for test scenarios, not for production. The flavors are kafka.2u4g.single.small (100 partitions) and kafka.2u4g.single (250 partitions), both with 100 to 10,000 GB of storage space. (KB-3XI4, V1 docs, checked 2026-11-28)

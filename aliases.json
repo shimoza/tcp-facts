@@ -1,0 +1,973 @@
+{
+ "dataset": "TCP Facts",
+ "date": "2026-12-07",
+ "note": "Other names of TCP services: names of AWS and Azure services, German terms and common terms, each with the TCP service of the same purpose. A pointer for the search, not a statement that two services behave the same. The names of other providers belong to them.",
+ "aliases": [
+  {
+   "alias": "EC2",
+   "origin": "AWS",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "Elastic Compute Cloud",
+   "origin": "AWS",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "EC2 Auto Scaling",
+   "origin": "AWS",
+   "service": "Auto Scaling (AS)",
+   "lookup": "AS",
+   "search": "AS"
+  },
+  {
+   "alias": "Auto Scaling Group",
+   "origin": "AWS",
+   "service": "Auto Scaling (AS)",
+   "lookup": "AS",
+   "search": "AS"
+  },
+  {
+   "alias": "AMI",
+   "origin": "AWS",
+   "service": "Image Management Service (IMS)",
+   "lookup": "IMS",
+   "search": "IMS"
+  },
+  {
+   "alias": "Amazon Machine Image",
+   "origin": "AWS",
+   "service": "Image Management Service (IMS)",
+   "lookup": "IMS",
+   "search": "IMS"
+  },
+  {
+   "alias": "Lambda",
+   "origin": "AWS",
+   "service": "FunctionGraph",
+   "lookup": "FunctionGraph",
+   "search": "FunctionGraph"
+  },
+  {
+   "alias": "S3",
+   "origin": "AWS",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "Simple Storage Service",
+   "origin": "AWS",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "EBS",
+   "origin": "AWS",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "Elastic Block Store",
+   "origin": "AWS",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "EFS",
+   "origin": "AWS",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "Elastic File System",
+   "origin": "AWS",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "AWS Backup",
+   "origin": "AWS",
+   "service": "Cloud Backup and Recovery (CBR)",
+   "lookup": "CBR",
+   "search": "CBR"
+  },
+  {
+   "alias": "Elastic Disaster Recovery",
+   "origin": "AWS",
+   "service": "Storage Disaster Recovery Service (SDRS)",
+   "lookup": "SDRS",
+   "search": "SDRS"
+  },
+  {
+   "alias": "Aurora",
+   "origin": "AWS",
+   "service": "TaurusDB",
+   "lookup": "TaurusDB",
+   "search": "TaurusDB"
+  },
+  {
+   "alias": "ElastiCache",
+   "origin": "AWS",
+   "service": "Distributed Cache Service (DCS)",
+   "lookup": "DCS",
+   "search": "DCS"
+  },
+  {
+   "alias": "DocumentDB",
+   "origin": "AWS",
+   "service": "Document Database Service (DDS)",
+   "lookup": "DDS",
+   "search": "DDS"
+  },
+  {
+   "alias": "OpenSearch Service",
+   "origin": "AWS",
+   "service": "Cloud Search Service (CSS)",
+   "lookup": "CSS",
+   "search": "CSS"
+  },
+  {
+   "alias": "Database Migration Service",
+   "origin": "AWS",
+   "service": "Data Replication Service (DRS)",
+   "lookup": "DRS",
+   "search": "DRS"
+  },
+  {
+   "alias": "Redshift",
+   "origin": "AWS",
+   "service": "Data Warehouse Service (DWS)",
+   "lookup": "DWS",
+   "search": "DWS"
+  },
+  {
+   "alias": "EMR",
+   "origin": "AWS",
+   "service": "MapReduce Service (MRS)",
+   "lookup": "MRS",
+   "search": "MRS"
+  },
+  {
+   "alias": "Athena",
+   "origin": "AWS",
+   "service": "Data Lake Insight (DLI)",
+   "lookup": "DLI",
+   "search": "DLI"
+  },
+  {
+   "alias": "SageMaker",
+   "origin": "AWS",
+   "service": "ModelArts",
+   "lookup": "ModelArts",
+   "search": "ModelArts"
+  },
+  {
+   "alias": "Textract",
+   "origin": "AWS",
+   "service": "Optical Character Recognition (OCR)",
+   "lookup": "OCR",
+   "search": "OCR"
+  },
+  {
+   "alias": "Application Load Balancer",
+   "origin": "AWS",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Network Load Balancer",
+   "origin": "AWS",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "ALB",
+   "origin": "AWS",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "NLB",
+   "origin": "AWS",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Route 53",
+   "origin": "AWS",
+   "service": "Domain Name Service (DNS)",
+   "lookup": "DNS",
+   "search": "DNS"
+  },
+  {
+   "alias": "PrivateLink",
+   "origin": "AWS",
+   "service": "VPC Endpoint (VPCEP)",
+   "lookup": "VPCEP",
+   "search": "VPCEP"
+  },
+  {
+   "alias": "Transit Gateway",
+   "origin": "AWS",
+   "service": "Enterprise Router (ER)",
+   "lookup": "ER",
+   "search": "ER"
+  },
+  {
+   "alias": "Site-to-Site VPN",
+   "origin": "AWS",
+   "service": "Enterprise VPN (VPN)",
+   "lookup": "VPN",
+   "search": "VPN"
+  },
+  {
+   "alias": "MSK",
+   "origin": "AWS",
+   "service": "Distributed Message Service (DMS)",
+   "lookup": "DMS",
+   "search": "DMS"
+  },
+  {
+   "alias": "Managed Streaming for Apache Kafka",
+   "origin": "AWS",
+   "service": "Distributed Message Service (DMS)",
+   "lookup": "DMS",
+   "search": "DMS"
+  },
+  {
+   "alias": "SNS",
+   "origin": "AWS",
+   "service": "Simple Message Notification (SMN)",
+   "lookup": "SMN",
+   "search": "SMN"
+  },
+  {
+   "alias": "Simple Notification Service",
+   "origin": "AWS",
+   "service": "Simple Message Notification (SMN)",
+   "lookup": "SMN",
+   "search": "SMN"
+  },
+  {
+   "alias": "CloudWatch",
+   "origin": "AWS",
+   "service": "Cloud Eye (CES)",
+   "lookup": "CES",
+   "search": "CES"
+  },
+  {
+   "alias": "CloudWatch Logs",
+   "origin": "AWS",
+   "service": "Log Tank Service (LTS)",
+   "lookup": "LTS",
+   "search": "LTS"
+  },
+  {
+   "alias": "CloudTrail",
+   "origin": "AWS",
+   "service": "Cloud Trace Service (CTS)",
+   "lookup": "CTS",
+   "search": "CTS"
+  },
+  {
+   "alias": "AWS Config",
+   "origin": "AWS",
+   "service": "Config (former Resource Management Service) (Config)",
+   "lookup": "Config",
+   "search": "Config"
+  },
+  {
+   "alias": "CloudFormation",
+   "origin": "AWS",
+   "service": "Resource Formation Service (RFS)",
+   "lookup": "RFS",
+   "search": "RFS"
+  },
+  {
+   "alias": "X-Ray",
+   "origin": "AWS",
+   "service": "Application Performance Management (APM)",
+   "lookup": "APM",
+   "search": "APM"
+  },
+  {
+   "alias": "EKS",
+   "origin": "AWS",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "Elastic Kubernetes Service",
+   "origin": "AWS",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "ECR",
+   "origin": "AWS",
+   "service": "Software Repository for Containers (SWR)",
+   "lookup": "SWR",
+   "search": "SWR"
+  },
+  {
+   "alias": "Elastic Container Registry",
+   "origin": "AWS",
+   "service": "Software Repository for Containers (SWR)",
+   "lookup": "SWR",
+   "search": "SWR"
+  },
+  {
+   "alias": "Fargate",
+   "origin": "AWS",
+   "service": "Cloud Container Instance (CCI)",
+   "lookup": "CCI",
+   "search": "CCI"
+  },
+  {
+   "alias": "App Mesh",
+   "origin": "AWS",
+   "service": "Application Service Mesh (ASM)",
+   "lookup": "ASM",
+   "search": "ASM"
+  },
+  {
+   "alias": "Shield",
+   "origin": "AWS",
+   "service": "Anti-DDoS",
+   "lookup": "Anti-DDoS",
+   "search": "anti-ddos"
+  },
+  {
+   "alias": "Secrets Manager",
+   "origin": "AWS",
+   "service": "Cloud Secret Management Service (CSMS)",
+   "lookup": "CSMS",
+   "search": "CSMS"
+  },
+  {
+   "alias": "Network Firewall",
+   "origin": "AWS",
+   "service": "Cloud Firewall (CFW)",
+   "lookup": "CFW",
+   "search": "CFW"
+  },
+  {
+   "alias": "Virtual Machines",
+   "origin": "Azure",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "Azure VM",
+   "origin": "Azure",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "Virtual Machine Scale Sets",
+   "origin": "Azure",
+   "service": "Auto Scaling (AS)",
+   "lookup": "AS",
+   "search": "AS"
+  },
+  {
+   "alias": "VMSS",
+   "origin": "Azure",
+   "service": "Auto Scaling (AS)",
+   "lookup": "AS",
+   "search": "AS"
+  },
+  {
+   "alias": "Azure Functions",
+   "origin": "Azure",
+   "service": "FunctionGraph",
+   "lookup": "FunctionGraph",
+   "search": "FunctionGraph"
+  },
+  {
+   "alias": "Blob Storage",
+   "origin": "Azure",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "Azure Blob",
+   "origin": "Azure",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "Managed Disks",
+   "origin": "Azure",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "Azure Files",
+   "origin": "Azure",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "Azure Backup",
+   "origin": "Azure",
+   "service": "Cloud Backup and Recovery (CBR)",
+   "lookup": "CBR",
+   "search": "CBR"
+  },
+  {
+   "alias": "Site Recovery",
+   "origin": "Azure",
+   "service": "Storage Disaster Recovery Service (SDRS)",
+   "lookup": "SDRS",
+   "search": "SDRS"
+  },
+  {
+   "alias": "Azure SQL Database",
+   "origin": "Azure",
+   "service": "Relational Database Service (RDS)",
+   "lookup": "RDS",
+   "search": "RDS"
+  },
+  {
+   "alias": "Azure Database for MySQL",
+   "origin": "Azure",
+   "service": "Relational Database Service (RDS)",
+   "lookup": "RDS",
+   "search": "RDS"
+  },
+  {
+   "alias": "Azure Database for PostgreSQL",
+   "origin": "Azure",
+   "service": "Relational Database Service (RDS)",
+   "lookup": "RDS",
+   "search": "RDS"
+  },
+  {
+   "alias": "Azure Cache for Redis",
+   "origin": "Azure",
+   "service": "Distributed Cache Service (DCS)",
+   "lookup": "DCS",
+   "search": "DCS"
+  },
+  {
+   "alias": "Synapse Analytics",
+   "origin": "Azure",
+   "service": "Data Warehouse Service (DWS)",
+   "lookup": "DWS",
+   "search": "DWS"
+  },
+  {
+   "alias": "HDInsight",
+   "origin": "Azure",
+   "service": "MapReduce Service (MRS)",
+   "lookup": "MRS",
+   "search": "MRS"
+  },
+  {
+   "alias": "Azure Machine Learning",
+   "origin": "Azure",
+   "service": "ModelArts",
+   "lookup": "ModelArts",
+   "search": "ModelArts"
+  },
+  {
+   "alias": "Virtual Network",
+   "origin": "Azure",
+   "service": "Virtual Private Cloud (VPC)",
+   "lookup": "VPC",
+   "search": "VPC"
+  },
+  {
+   "alias": "VNet",
+   "origin": "Azure",
+   "service": "Virtual Private Cloud (VPC)",
+   "lookup": "VPC",
+   "search": "VPC"
+  },
+  {
+   "alias": "Public IP",
+   "origin": "Azure",
+   "service": "Elastic IP (EIP)",
+   "lookup": "EIP",
+   "search": "EIP"
+  },
+  {
+   "alias": "Azure Load Balancer",
+   "origin": "Azure",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Application Gateway",
+   "origin": "Azure",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Azure DNS",
+   "origin": "Azure",
+   "service": "Domain Name Service (DNS)",
+   "lookup": "DNS",
+   "search": "DNS"
+  },
+  {
+   "alias": "ExpressRoute",
+   "origin": "Azure",
+   "service": "Direct Connect (DC)",
+   "lookup": "DC",
+   "search": "DC"
+  },
+  {
+   "alias": "Private Link",
+   "origin": "Azure",
+   "service": "VPC Endpoint (VPCEP)",
+   "lookup": "VPCEP",
+   "search": "VPCEP"
+  },
+  {
+   "alias": "Private Endpoint",
+   "origin": "Azure",
+   "service": "VPC Endpoint (VPCEP)",
+   "lookup": "VPCEP",
+   "search": "VPCEP"
+  },
+  {
+   "alias": "VPN Gateway",
+   "origin": "Azure",
+   "service": "Enterprise VPN (VPN)",
+   "lookup": "VPN",
+   "search": "VPN"
+  },
+  {
+   "alias": "Event Hubs",
+   "origin": "Azure",
+   "service": "Distributed Message Service (DMS)",
+   "lookup": "DMS",
+   "search": "DMS"
+  },
+  {
+   "alias": "Azure Monitor",
+   "origin": "Azure",
+   "service": "Cloud Eye (CES)",
+   "lookup": "CES",
+   "search": "CES"
+  },
+  {
+   "alias": "Log Analytics",
+   "origin": "Azure",
+   "service": "Log Tank Service (LTS)",
+   "lookup": "LTS",
+   "search": "LTS"
+  },
+  {
+   "alias": "Activity Log",
+   "origin": "Azure",
+   "service": "Cloud Trace Service (CTS)",
+   "lookup": "CTS",
+   "search": "CTS"
+  },
+  {
+   "alias": "Entra ID",
+   "origin": "Azure",
+   "service": "Identity and Access Management (IAM)",
+   "lookup": "IAM",
+   "search": "IAM"
+  },
+  {
+   "alias": "Azure Active Directory",
+   "origin": "Azure",
+   "service": "Identity and Access Management (IAM)",
+   "lookup": "IAM",
+   "search": "IAM"
+  },
+  {
+   "alias": "Azure AD",
+   "origin": "Azure",
+   "service": "Identity and Access Management (IAM)",
+   "lookup": "IAM",
+   "search": "IAM"
+  },
+  {
+   "alias": "Azure Resource Manager",
+   "origin": "Azure",
+   "service": "Resource Formation Service (RFS)",
+   "lookup": "RFS",
+   "search": "RFS"
+  },
+  {
+   "alias": "ARM templates",
+   "origin": "Azure",
+   "service": "Resource Formation Service (RFS)",
+   "lookup": "RFS",
+   "search": "RFS"
+  },
+  {
+   "alias": "AKS",
+   "origin": "Azure",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "Azure Kubernetes Service",
+   "origin": "Azure",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "Azure Container Registry",
+   "origin": "Azure",
+   "service": "Software Repository for Containers (SWR)",
+   "lookup": "SWR",
+   "search": "SWR"
+  },
+  {
+   "alias": "ACR",
+   "origin": "Azure",
+   "service": "Software Repository for Containers (SWR)",
+   "lookup": "SWR",
+   "search": "SWR"
+  },
+  {
+   "alias": "Container Instances",
+   "origin": "Azure",
+   "service": "Cloud Container Instance (CCI)",
+   "lookup": "CCI",
+   "search": "CCI"
+  },
+  {
+   "alias": "DDoS Protection",
+   "origin": "Azure",
+   "service": "Anti-DDoS",
+   "lookup": "Anti-DDoS",
+   "search": "anti-ddos"
+  },
+  {
+   "alias": "Key Vault",
+   "origin": "Azure",
+   "service": "Key Management Service (KMS)",
+   "lookup": "KMS",
+   "search": "KMS"
+  },
+  {
+   "alias": "Key Vault",
+   "origin": "Azure",
+   "service": "Cloud Secret Management Service (CSMS)",
+   "lookup": "CSMS",
+   "search": "CSMS"
+  },
+  {
+   "alias": "Azure Firewall",
+   "origin": "Azure",
+   "service": "Cloud Firewall (CFW)",
+   "lookup": "CFW",
+   "search": "CFW"
+  },
+  {
+   "alias": "Defender for Servers",
+   "origin": "Azure",
+   "service": "Host Security Service (HSS)",
+   "lookup": "HSS",
+   "search": "HSS"
+  },
+  {
+   "alias": "Application Insights",
+   "origin": "Azure",
+   "service": "Application Performance Management (APM)",
+   "lookup": "APM",
+   "search": "APM"
+  },
+  {
+   "alias": "API Management",
+   "origin": "Azure",
+   "service": "API Gateway (dedicated) (APIG)",
+   "lookup": "APIG",
+   "search": "APIG"
+  },
+  {
+   "alias": "virtuelle Maschine",
+   "origin": "German",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "virtuelle Maschinen",
+   "origin": "German",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "virtueller Server",
+   "origin": "German",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "virtuelle Server",
+   "origin": "German",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "Objektspeicher",
+   "origin": "German",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "Blockspeicher",
+   "origin": "German",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "Datenträger",
+   "origin": "German",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "Dateispeicher",
+   "origin": "German",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "Dateifreigabe",
+   "origin": "German",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "Datensicherung",
+   "origin": "German",
+   "service": "Cloud Backup and Recovery (CBR)",
+   "lookup": "CBR",
+   "search": "CBR"
+  },
+  {
+   "alias": "Sicherung",
+   "origin": "German",
+   "service": "Cloud Backup and Recovery (CBR)",
+   "lookup": "CBR",
+   "search": "CBR"
+  },
+  {
+   "alias": "Notfallwiederherstellung",
+   "origin": "German",
+   "service": "Storage Disaster Recovery Service (SDRS)",
+   "lookup": "SDRS",
+   "search": "SDRS"
+  },
+  {
+   "alias": "Lastverteiler",
+   "origin": "German",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Lastenausgleich",
+   "origin": "German",
+   "service": "Elastic Load Balancer (ELB)",
+   "lookup": "ELB",
+   "search": "ELB"
+  },
+  {
+   "alias": "Namensauflösung",
+   "origin": "German",
+   "service": "Domain Name Service (DNS)",
+   "lookup": "DNS",
+   "search": "DNS"
+  },
+  {
+   "alias": "öffentliche IP",
+   "origin": "German",
+   "service": "Elastic IP (EIP)",
+   "lookup": "EIP",
+   "search": "EIP"
+  },
+  {
+   "alias": "öffentliche IP-Adresse",
+   "origin": "German",
+   "service": "Elastic IP (EIP)",
+   "lookup": "EIP",
+   "search": "EIP"
+  },
+  {
+   "alias": "Standleitung",
+   "origin": "German",
+   "service": "Direct Connect (DC)",
+   "lookup": "DC",
+   "search": "DC"
+  },
+  {
+   "alias": "automatische Skalierung",
+   "origin": "German",
+   "service": "Auto Scaling (AS)",
+   "lookup": "AS",
+   "search": "AS"
+  },
+  {
+   "alias": "Abbild",
+   "origin": "German",
+   "service": "Image Management Service (IMS)",
+   "lookup": "IMS",
+   "search": "IMS"
+  },
+  {
+   "alias": "Datenbank",
+   "origin": "German",
+   "service": "Relational Database Service (RDS)",
+   "lookup": "RDS",
+   "search": "RDS"
+  },
+  {
+   "alias": "Schlüsselverwaltung",
+   "origin": "German",
+   "service": "Key Management Service (KMS)",
+   "lookup": "KMS",
+   "search": "KMS"
+  },
+  {
+   "alias": "Benutzerverwaltung",
+   "origin": "German",
+   "service": "Identity and Access Management (IAM)",
+   "lookup": "IAM",
+   "search": "IAM"
+  },
+  {
+   "alias": "Rechteverwaltung",
+   "origin": "German",
+   "service": "Identity and Access Management (IAM)",
+   "lookup": "IAM",
+   "search": "IAM"
+  },
+  {
+   "alias": "Überwachung",
+   "origin": "German",
+   "service": "Cloud Eye (CES)",
+   "lookup": "CES",
+   "search": "CES"
+  },
+  {
+   "alias": "Protokollierung",
+   "origin": "German",
+   "service": "Log Tank Service (LTS)",
+   "lookup": "LTS",
+   "search": "LTS"
+  },
+  {
+   "alias": "Nachrichtenwarteschlange",
+   "origin": "German",
+   "service": "Distributed Message Service (DMS)",
+   "lookup": "DMS",
+   "search": "DMS"
+  },
+  {
+   "alias": "DDoS-Schutz",
+   "origin": "German",
+   "service": "Anti-DDoS",
+   "lookup": "Anti-DDoS",
+   "search": "anti-ddos"
+  },
+  {
+   "alias": "Firewall",
+   "origin": "common",
+   "service": "Cloud Firewall (CFW)",
+   "lookup": "CFW",
+   "search": "CFW"
+  },
+  {
+   "alias": "Kubernetes",
+   "origin": "common",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "K8s",
+   "origin": "common",
+   "service": "Cloud Container Engine and Cloud Container Engine Turbo (CCE)",
+   "lookup": "CCE",
+   "search": "CCE"
+  },
+  {
+   "alias": "VM",
+   "origin": "common",
+   "service": "Elastic Cloud Server (ECS)",
+   "lookup": "ECS",
+   "search": "ECS"
+  },
+  {
+   "alias": "Object Storage",
+   "origin": "common",
+   "service": "Object Storage Service (OBS)",
+   "lookup": "OBS",
+   "search": "OBS"
+  },
+  {
+   "alias": "Block Storage",
+   "origin": "common",
+   "service": "Elastic Volume Service (EVS)",
+   "lookup": "EVS",
+   "search": "EVS"
+  },
+  {
+   "alias": "File Storage",
+   "origin": "common",
+   "service": "Scalable File Service (SFS)",
+   "lookup": "SFS",
+   "search": "SFS"
+  },
+  {
+   "alias": "Container Registry",
+   "origin": "common",
+   "service": "Software Repository for Containers (SWR)",
+   "lookup": "SWR",
+   "search": "SWR"
+  },
+  {
+   "alias": "Serverless",
+   "origin": "common",
+   "service": "FunctionGraph",
+   "lookup": "FunctionGraph",
+   "search": "FunctionGraph"
+  }
+ ]
+}

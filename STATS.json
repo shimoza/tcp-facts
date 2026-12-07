@@ -1,20 +1,28 @@
 {
+ "availability_rows": {
+  "counted_by": "jq -s 'map(select(.row)) | length' availability.jsonl",
+  "value": 168
+ },
  "dataset": "TCP Facts",
  "facts": {
   "counted_by": "jq -s 'map(select(.id)) | length' facts.jsonl",
-  "value": 2665
+  "value": 2693
  },
  "facts_recheck_due": {
   "counted_by": "jq -s 'map(select(.recheck_due)) | length' facts.jsonl",
-  "value": 262
+  "value": 222
  },
  "facts_tested_live": {
   "counted_by": "jq -s 'map(select(.grade == \"live\")) | length' facts.jsonl",
-  "value": 1719
+  "value": 1748
  },
  "facts_weekly_check": {
   "counted_by": "jq -s 'map(select(.level == \"V4\")) | length' facts.jsonl",
-  "value": 103
+  "value": 109
+ },
+ "flavors_rows": {
+  "counted_by": "jq -s 'map(select(.row)) | length' flavors.jsonl",
+  "value": 533
  },
  "licence_code": {
   "counted_by": "grep SPDX-License-Identifier tcp_facts_mcp.py: the licence of the code",
@@ -24,9 +32,13 @@
   "counted_by": "head -n 1 LICENSE: the licence of the facts",
   "value": "CC BY 4.0"
  },
+ "mapping_rows": {
+  "counted_by": "jq -s 'map(select(.row)) | length' mapping.jsonl",
+  "value": 137
+ },
  "released": {
   "counted_by": "jq -r 'select(.dataset) | .date' facts.jsonl",
-  "value": "2026-12-04"
+  "value": "2026-12-07"
  },
  "service_description": "18.11.2026",
  "services_covered": {

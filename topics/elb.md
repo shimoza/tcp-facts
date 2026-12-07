@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: elb
+# TCP Facts 2026-12-07: elb
 
 - Creating the pool with listener_id and leaving default_pool_id off the listener makes the pool depend on the listener in Terraform, so destroy removes the pool first and the listener second, matching the order the ELB v3 API accepts. (KB-2BL5, V3 live, checked 2026-09-16)
 - Adding a public IPv4 address (a WAF Classic address) as a member of a dedicated ELB backend group answered 400 ELB.8939 'ip_target_enable must be true when an ip member is added'; after PUT loadbalancer ip_target_enable true the same member answered 201, but with a TCP health check and no NAT in the VPC it stayed OFFLINE with reason CONNECT_TIMEOUT. (Existing installations only: the service description marks Web Application Firewall (Classic Mode) as no longer bookable for new orders from 01.06.2026.) (KB-32T2, V3 live, checked 2026-11-30)

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: nat
+# TCP Facts 2026-12-07: nat
 
 - A public NAT gateway handles TCP, UDP and ICMP only. It does not support application layer gateway (ALG) functions or the ESP and AH protocols used by IPsec and GRE tunnels. (KB-2C3A, V1 docs, checked 2026-09-25)
 - An EIP used by an SNAT rule shows the private IP of the NAT gateway port as private_ip_address in GET /v1/{project_id}/publicips, and the port has device_owner network:nat_gateway. The EIP can be moved from an ECS NIC to a NAT gateway SNAT rule and keeps its address. (KB-2VYR, V3 live, checked 2026-11-04)
@@ -29,6 +29,7 @@
 - Private NAT gateways connect two VPCs with overlapping CIDR blocks. Each VPC gets its own private NAT gateway with SNAT and DNAT rules that map servers to transit IP addresses. A VPC peering connection between the two transit VPCs completes the path. (KB-DIJ3, V1 docs, checked 2026-11-28)
 - SNAT rules are listed with GET /v2.0/snat_rules?nat_gateway_id=... on the NAT endpoint in eu-de. The response key is snat_rules, and each rule holds id, network_id (the subnet), floating_ip_address, status and cidr. (KB-ECCJ, V3 live, checked 2026-09-25)
 - An SNAT rule uses an elastic IP that is already allocated in the same project. The address has to exist before the rule is created. (KB-FL2M, V1 docs, checked 2026-09-25)
+- On 2026-11-30 in eu-de a public NAT gateway of spec 0 (micro) carried an ACTIVE SNAT rule whose EIP is of type 5_mailbgp (bandwidth type mailbgp, 1000 Mbit/s, billed by traffic), so a Mail BGP EIP can serve as the SNAT address of a subnet and the servers behind it leave with a mail-capable address without an EIP of their own. (KB-FPFL, V3 live, checked 2026-11-30)
 - By default an SNAT connection of a public NAT gateway times out after 900 seconds over TCP and after 300 seconds over UDP. (KB-G2UW, V1 docs, checked 2026-09-25)
 - The NAT gateway creation API on TCP documents specification type 0, micro, as supporting up to 1,000 SNAT connections. The micro size is absent from the UMN specification table. (KB-GKVF, V1 docs, checked 2026-09-09)
 - A SNAT rule on a NAT gateway is bound either to a subnet through network_id or to a CIDR block through cidr; source_type 0 (VPC) allows either and source_type 1 (Direct Connect or Cloud Connect) allows only cidr. A subnet-based rule rebuilt in another project has to reference the subnet ID that exists in that project. (KB-IYYV, V1 docs, checked 2026-09-25)

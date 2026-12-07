@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: financial-dashboard
+# TCP Facts 2026-12-07: financial-dashboard
 
 - The consumption endpoints of the Financial Dashboard API v2 filter by contract, date, year, month, week, product, product_description, project_name, resource_id, consumption_type (EL or RC) and by tags (show_tag, tag_key, tag_value); the hourly endpoint adds hour (0-23). Each row carries contract, project_id, resource_id, product, product_description, region, consumption_date, consumption_type, quantity, quantity_type, amount and status; hourly rows add amount_excluding_discount, external_priceplan and bill_cycle_day. On the FOCUS endpoint the tag filters need the contract parameter. (KB-6I6H, V1 docs, checked 2026-11-27)
 - The Financial Dashboard separates data by Grafana organizations: one organization per contract (tenant), named like 10000XXXXX, and with the Large version a business partner (global) organization named like 00000XXXX plus the organization name, whose dashboards select one, several or all contracts. A user who belongs to more than one organization switches between them in the UI. Daily data is updated once per day at 02:30 UTC and hourly data once per hour; amounts are before VAT and other taxes. (KB-BQ52, V1 docs, checked 2026-11-27)

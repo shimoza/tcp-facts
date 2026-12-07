@@ -1,17 +1,17 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: dds
+# TCP Facts 2026-12-07: dds
 
 - The DDS lifecycle table gives 4.0, 4.2 and 4.4 planned end of marketing dates that have passed (January 2022, November 2022 and September 2023) and plans their end of service for April 2027, April 2028 and April 2029. It gives no dates for 5.0 and marks the older 3.2 and 3.4 unavailable. (KB-4V3I, V1 docs, checked 2026-11-28)
-- The document database DDS offers the versions 4.0, 4.2, 4.4 and 5.0 in eu-de and eu-nl: on 2026-09-25 GET /v3/{project_id}/datastores/DDS-Community/versions returned exactly these four in both regions. (KB-C2YH, V0 recheck due, live, checked 2026-09-25)
+- The document database DDS offers the versions 4.0, 4.2, 4.4 and 5.0 in eu-de and eu-nl: on 2026-09-25 GET /v3/{project_id}/datastores/DDS-Community/versions returned exactly these four in both regions. (KB-C2YH, V4 kept live, checked 2026-12-05)
 - A Document Database Service (DDS) instance can be scaled up in storage a maximum of eight times. Storage can never be scaled down. Each step adds a multiple of 10 GB up to a maximum of 2000 GB. The instance does not restart during the scale-up. (KB-DTDA, V1 docs, checked 2026-11-28)
 - Document Database Service (DDS) on T Cloud Public (TCP) enables an automated backup policy by default with a retention period of 7 days. The retention period can be set from 1 to 732 days. Once the policy is on an incremental backup runs every 5 minutes. (KB-F7ON, V1 docs, checked 2026-11-28)
 - On 2026-11-19 in eu-de, GET /v3/{project_id}/datastores/DDS-Community/versions returned 4.0, 4.2, 4.4 and 5.0. (KB-II7Z, V3 live, checked 2026-11-19)

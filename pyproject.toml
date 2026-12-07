@@ -7,11 +7,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tcp-facts-mcp"
-version = "2026.12.4"
-description = "MCP server with checked facts about T Cloud Public (TCP) for Claude and any MCP client. Unofficial. CC BY 4.0."
+version = "2026.12.7"
+description = "TCP Facts: unofficial T Cloud Public (TCP) MCP server with checked facts for Claude and any MCP client. CC BY 4.0."
 requires-python = ">=3.10"
 dependencies = []
-keywords = ["mcp", "t-cloud-public", "facts"]
+keywords = ["tcp", "t-cloud-public", "mcp", "mcp-server", "facts"]
 
 [project.urls]
 Homepage = "https://github.com/shimoza/tcp-facts"
@@ -28,4 +28,4 @@ include-package-data = false
 tcp_facts = "."
 
 [tool.setuptools.package-data]
-tcp_facts = ["facts.jsonl", "services.md"]
+tcp_facts = ["facts.jsonl", "services.md", "topics/*.md", "STATS.json", "CHANGES.jsonl", "aliases.json", "flavors.jsonl", "availability.jsonl", "mapping.jsonl"]

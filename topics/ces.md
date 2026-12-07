@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: ces
+# TCP Facts 2026-12-07: ces
 
 - In eu-de on 2026-09-25 the 4-hour and 24-hour rollups (period 14400 and 86400) reached back 235 days to the creation of the oldest measured resource, beyond the 155 days of the 1-hour rollups. The docs give no retention for these two periods, so whether Cloud Eye keeps a full year could not be proven. (KB-2FSY, V3 live, checked 2026-09-25)
 - On T Cloud Public (TCP) in eu-de a CES resource group is created with POST /V1.0/{project_id}/resource-groups. The body carries group_name and a resources array, where each entry names a namespace such as SYS.ECS and a dimensions list with a name like instance_id and the resource id as value. (KB-3GQL, V1 docs, checked 2026-09-25)
@@ -39,8 +39,10 @@
 - CES metric listing runs on the V1.0 path: GET /V1.0/{project_id}/metrics with limit 1000 answered HTTP 200 and returns meta_data.total. CES alarm calls use the same V1.0 path. (KB-TMYE, V4 kept live, checked 2026-07-02)
 - A CES alarm is bound to a resource group through the field metric.resource_group_id in the alarm body. (KB-TO6W, V1 docs, checked 2026-09-25)
 - GET /V1.0/{project_id}/resource-groups/{group_id} returns the members of a CES resource group in a resources array, each entry carrying the metric namespace and the dimensions of the resource. (KB-UI56, V1 docs, checked 2026-09-25)
+- Cloud Eye metric-data for SYS.ECS cpu_util and for SYS.VPC upstream_bandwidth and downstream_bandwidth of an EIP, with period 3600 and filter max, returned one datapoint per hour for the full 9 days since the ECS was created (219 points), so hourly maxima reach back at least that far. (KB-UROC, V3 live, checked 2026-12-05)
 - The CES metric list is returned by GET /V1.0/{project_id}/metrics with a capital V in the version segment. The same path written with a lowercase v returns HTTP 404. (KB-VFOS, V4 kept live, checked 2026-09-25)
 - On a test tenant in T Cloud Public (TCP) eu-de on 2026-09-25 the v2 and V1.0 CES alarm lists returned the same two alarm ids. (KB-W3FA, V3 live, checked 2026-09-25)
 - On T Cloud Public (TCP) in eu-de CES alarms are listed with GET /V1.0/{project_id}/alarms, where the version segment is the literal string V1.0. The response returns metric_alarms plus a meta_data object with total and marker, and the marker value is sent back as the start parameter to fetch the next page. (KB-X4W2, V3 live, checked 2026-09-25)
 - POST /v2/{project_id}/alarm-templates creates a custom CES alarm template, HTTP 201 on 2026-09-25. Its batch delete needs delete_associate_alarm in the body next to template_ids: without it the call answers HTTP 400 ces.0014. (KB-XQ7F, V3 live, checked 2026-09-25)
 - CES alarm rules are created with POST /V1.0/{project_id}/alarms and listed with GET /V1.0/{project_id}/alarms. In eu-de on 2026-09-25 GET /v2/{project_id}/alarms listed the same alarms as the V1.0 path. (KB-YCXE, V3 live, checked 2026-09-25)
+- Cloud Eye metric-data for namespace SYS.VPC, metric downstream_bandwidth with dimension publicip_id answers each datapoint with the unit bit/s (a max of 4177344 is about 4.2 Mbit/s, not MB/s); period 3600 with filter max gives one hourly maximum per datapoint. (KB-ZNLE, V3 live, checked 2026-12-05)

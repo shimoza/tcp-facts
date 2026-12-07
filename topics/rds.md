@@ -1,22 +1,24 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: rds
+# TCP Facts 2026-12-07: rds
 
 - If the primary DB instance of Relational Database Service (RDS) fails, the system switches automatically to the standby DB instance within 5 minutes and the connection IP address remains unchanged. Applications must reconnect automatically after the failover. (KB-2CCO, V1 docs, checked 2026-11-28)
 - On 2026-11-20 in eu-de GET /v3/{project_id}/flavors/mysql?version_name=8.0 returned 138 flavors, from 1 vCPU with 2 GB RAM up to 64 vCPUs with 512 GB RAM. (KB-2E3H, V3 live, checked 2026-11-20)
 - GET /v3/{project_id}/flavors/{engine}?version_name={version} returns the flavors for an RDS engine version under the key flavors. On 2026-09-16 in eu-de it returned 138 flavors for mysql 8.4 and 144 for postgresql 18.
 On 2026-10-19 the state is: 1:flavors.0.spec_code has rds.mysql. (KB-2NF7, V4 kept live, checked 2026-11-28)
+- On 2026-11-27 the read key of a TCP test tenant got HTTP 403 on GET /v3/groups of IAM, while the lab key listed the groups, their users and their domain and project roles. (KB-2ZGQ, V3 live, checked 2026-11-27)
 - T Cloud Public (TCP) offers managed relational databases: Relational Database Service (RDS) for MySQL, PostgreSQL and Microsoft SQL Server (Standard and Enterprise Edition) as single or primary/standby instances, TaurusDB as a MySQL-compatible distributed database, and Distributed Database Middleware for sharding MySQL. On 2026-09-16 the RDS engine listing in eu-de returned MySQL 8.4, 8.0 and 5.7 and PostgreSQL 13 to 18 (KB-TMQ5), and on 2026-08-24 it offered SQL Server 2017, 2019 and 2022 (KB-QLJ5). (KB-33UY, V0 recheck due, contract, checked 2026-10-14)
 - The RDS for SQL Server page on restoring from backup files covers backups of RDS instances only and lists 2022 SE and EE as targets (from 2019 SE, 2019 EE for EE, 2022 SE and 2022 EE); the DRS backup migration pages list no 2022 at all. (KB-44Z7, V1 docs, checked 2026-11-27)
 - The RDS API reference documents the storage type change as POST /v3/{project_id}/instances/{instance_id}/action with a change_volume body that names the target volume_code; it lists no disk-type path. (KB-4HOO, V1 docs, checked 2026-09-25)
+- An RDS /action/shutdown can show as stopped in the instance list and still end ACTIVE; on 2026-10-12 only polling the returned job_id to Completed (about 75 s) left the instance SHUTDOWN. GET /v3/{project_id}/tasklist/detail returns 404 APIGW.0101 on eu-de. (KB-4QEE, V3 live, checked 2026-10-12)
 - Relational Database Service (RDS) offers Cloud SSD with a maximum throughput of 350 MB/s and Extreme SSD with up to 1,000 MB/s. Flexible SSD allows a preconfigured IOPS of 3,000 to 128,000. (KB-5LMC, V1 docs, checked 2026-11-28)
 - On 2026-09-16 in eu-de the RDS datastore listing returned mariadb 10.5 with HTTP 200, while the flavors call for that engine version returned zero flavors. A datastore listing that shows a version is not proof that the version can be ordered.
 On 2026-10-19 the state is: 2:flavors.0.spec_code lacks rds. (KB-6SR2, V4 kept live, checked 2026-11-28)
@@ -34,7 +36,8 @@ On 2026-10-19 the state is: 2:flavors.0.spec_code lacks rds. (KB-FBFG, V4 kept l
 - Relational Database Service (RDS) for MySQL allows a maximum of five read replicas per primary DB instance. A read replica has a single-node architecture. Read replicas must be in the same region as the primary but can be in different AZs. (KB-FEZF, V1 docs, checked 2026-11-28)
 - GET /v3/{project_id}/datastores/{engine} returns HTTP 400 with error code DBS.280238 for the engine name oracle and for an invented engine name. (KB-G73U, V3 live, checked 2026-09-16)
 - An RDS instance deleted and created again in the same subnet usually gets the same IP address back while that subnet is sparsely used. (KB-GOG6, V3 live, checked 2026-02-04)
-- A manual AZ failover of an HA RDS instance, PUT /v3/{project_id}/instances/{instance_id}/failover with an empty JSON body, completed in about 13 seconds and stayed transparent to a client polling every second. (KB-H7UG, V0 recheck due, live, checked 2026-03-10)
+- In eu-de on 2026-09-02 rds.mssql.x1.2xlarge.8.ha (group_type dedicated, az_status normal in all three AZs) failed to create twice after about 32 minutes, while rds.mssql.n1.2xlarge.4.ha (general) came up in 21.5 minutes; AZ pair and free storage also differed, so the flavor group is a suspect, not a proven cause. (KB-GQW6, V0 recheck due, live, checked 2026-09-02)
+- A manual AZ failover of an HA RDS for PostgreSQL instance, PUT /v3/{project_id}/instances/{instance_id}/failover with an empty JSON body, answers 200 with a workflowId and swaps the master and slave nodes. In a test on 2026-12-05 a client polling every second lost two polls (about 4 seconds without connection, one refused and one timed out) and then read the same address again, while the instance status read SWITCHOVER and was ACTIVE again 20 to 25 seconds after the call. (KB-H7UG, V3 live, checked 2026-12-05)
 - In an RDS create call the subnet_id must be the VPC subnet ID. Passing the neutron subnet ID makes the call fail with error DBS.200501. (KB-HSF7, V1 docs, checked 2026-09-25)
 - The RDS instance describe call returns a created field with the creation time exact to the second, so an instance creation time can be read from the service API without CTS. (KB-ISMZ, V3 live, checked 2026-07-31)
 - Point-in-time recovery of RDS for MySQL into an existing instance: GET /v3/{project_id}/instances/{id}/restore-time gives the window, and POST /v3/{project_id}/instances/recovery with source type timestamp and the target instance id completed as a job in 520 s for an empty MySQL 8.0 instance. (KB-J6L6, V3 live, checked 2026-11-20)
@@ -47,10 +50,14 @@ On 2026-10-19 the state is: 2:flavors.0.spec_code lacks rds. (KB-FBFG, V4 kept l
 - IAM GET /v3/users/{user_id} for a deleted user returns HTTP 404 'Could not find user: <id>', and GET /v3/groups/{group_id}/users no longer lists it. (KB-QALO, V3 live, checked 2026-11-27)
 - Relational Database Service (RDS) supports cross-AZ high availability. When primary/standby DB instances are created, different AZs can be selected for them. (KB-QIGQ, V1 docs, checked 2026-11-28)
 - On 2026-10-05 in eu-de RDS for MySQL 8.4 and RDS for PostgreSQL 18 could be ordered: the flavors call returned 138 MySQL 8.4 and 144 PostgreSQL 18 flavors in single, HA and replica mode, 78 of each with at least one AZ in state normal. The datastore listing showed MySQL 8.4, 8.0, 5.7 and PostgreSQL 13 to 18. (KB-QKU4, V4 kept live, checked 2026-11-28)
+- A failed RDS for SQL Server create leaves the instance at status BUILD indefinitely; only GET /v3/{project_id}/jobs?id={job_id} shows Failed with fail_reason 'Failed to initiate the DB instance.', so poll the job, not the instance. (KB-QXIL, V3 live, checked 2026-09-02)
 - PUT /v3/{project_id}/instances/{id}/backups/policy with keep_days, start_time and period accepts 732 days and refuses 733 with DBS.201106 Invalid backup retention days; without period it is refused with DBS.280251 whatever the value. (KB-TPQ3, V3 live, checked 2026-11-20)
 - The RDS create call takes a chosen private IP address in the data_vip field; fixed_ip is not a documented request field. Without data_vip the address is assigned from the subnet. (KB-TPVJ, V1 docs, checked 2026-09-25)
+- DELETE of an RDS for SQL Server instance in status SHUTDOWN returns 400 asking to start it first; start with POST /v3/{project_id}/instances/{id}/action/startup (body {}, about 60 s for 2022_SE HA), then delete. (KB-WO5R, V3 live, checked 2026-09-02)
 - For RDS for MySQL 8.0 in eu-de the storage types GPSSD2, CLOUDSSD and ESSD are normal in all three AZs while ULTRAHIGH and COMMON are unsupported; a create with ULTRAHIGH is refused with DBS.280241. (KB-WU42, V3 live, checked 2026-11-20)
+- An RDS for SQL Server HA instance stopped on 2026-10-12 (shutdown job Completed) was ACTIVE on 2026-11-27 without anyone starting it, which fits the documented 15-day stop limit (KB-ZZJS): a stop is not a lasting cost saving. (KB-WWBG, V3 live, checked 2026-11-27)
 - The automated backup policy of RDS for MySQL is enabled by default. The default retention period is 7 days and it can be set from 1 to 732 days. (KB-WY2W, V1 docs, checked 2026-11-28)
+- RDS start and stop are POST /v3/{project_id}/instances/{id}/action/startup and /action/shutdown with body {}; POST /action with {"startInstance": {}} returns 400 DBS.280001, and a call during another operation returns 409 DBS.200019. (KB-XPKD, V3 live, checked 2026-09-02)
 - RDS engine versions are read with GET /v3/{project_id}/datastores/{engine}. The engine name in the path is case-insensitive, and the versions come back under the camelCase response key dataStores, each entry with id and name. (KB-YBOK, V4 kept live, checked 2026-09-16)
 - Relational Database Service (RDS) for PostgreSQL instances get automated backups from creation on. PostgreSQL backups are kept 7 days by default and the retention period accepts 1 to 732 days. (KB-YFO3, V1 docs, checked 2026-11-28)
 - An HA RDS instance is created by sending ha with mode Ha and a replication_mode that fits the engine (MySQL async or semisync, PostgreSQL async or sync, SQL Server sync) and by listing one AZ per node in availability_zone, for example eu-de-01,eu-de-02. (KB-ZEBY, V1 docs, checked 2026-09-25)

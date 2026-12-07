@@ -1,16 +1,16 @@
-<!-- TCP Facts, dataset of 2026-12-04. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-03. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-04: dc
+# TCP Facts 2026-12-07: dc
 
-- The TCP-side BGP ASN for Direct Connect is 65146 in eu-de and 64512 in eu-nl. (KB-2245, V1 docs, checked 2026-09-25)
+- The TCP-side BGP ASN for Direct Connect is 65146 in eu-de and 64512 in eu-nl. (KB-2245, V0 recheck due, docs, checked 2026-09-25)
 - A Direct Connect (DC) virtual gateway can be associated with only two different devices. (KB-2AEG, V1 docs, checked 2026-11-28)
 - Direct Connect API error messages expose the underlay design: 802.1Q tagging at the edge, VXLAN inside the fabric, one VRF per virtual gateway and BGP. The platform-side BGP ASN is 65146 in eu-de and 64512 in eu-nl. (KB-3OCO, V3 live, checked 2026-05-29)
 - Direct Connect (DC) answers ICMP echo packets (type 8, code 0, no IP options) for ping detection, with at most 30 ping detections per second on the local gateway IP address of a connection. (KB-4AQD, V1 docs, checked 2026-11-28)
@@ -20,7 +20,7 @@
 - Direct Connect is billed as three separate items: the port (§6.5.5), the bandwidth and a one-off setup fee. (KB-B2OA, V3 live, checked 2026-11-12)
 - Two Direct Connect (DC) connections from different locations in the same region are mutually redundant and work in active/standby mode. Services switch automatically to the other connection if one fails. (KB-D4AG, V1 docs, checked 2026-11-28)
 - When a Direct Connect (DC) connection is used to reach Elastic Load Balancing (ELB), the load balancer must use Source IP hash as the load balancing algorithm and sticky sessions must be disabled. (KB-DUMS, V1 docs, checked 2026-11-28)
-- The Direct Connect guide warns that 100.64.0.0/10 as a remote subnet may make services such as OBS, DNS and API Gateway unavailable. (KB-EW2O, V1 docs, checked 2026-09-25)
+- The Direct Connect guide warns that 100.64.0.0/10 as a remote subnet may make services such as OBS, DNS and API Gateway unavailable. (KB-EW2O, V0 recheck due, docs, checked 2026-09-25)
 - The Direct Connect API error codes on TCP name VLANs of hosted connections and virtual interfaces, VNIs and VTEP devices of virtual gateways, virtual gateway VRFs that can run out and BGP ASNs, which points to VLAN tagging at the edge, VXLAN inside the fabric and BGP routing. (KB-JYZY, V1 docs, checked 2026-09-25)
 - A Direct Connect virtual interface takes up to 100 routes for BGP sessions or up to 50 static routes. Per account and region the quotas are 10 connections, 50 virtual interfaces and 5 virtual gateways with up to 50 local subnets per virtual gateway. (KB-MVSW, V1 docs, checked 2026-09-25)
 - The Direct Connect virtual interface object carries a rate_limit field (Boolean, default false) and a route_limit field (Integer, default 50), both documented as reserved fields that are not used currently. The GRE tunnel IP fields are marked reserved as well. (KB-OOEC, V1 docs, checked 2026-11-28)
