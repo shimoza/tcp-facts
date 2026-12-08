@@ -1,6 +1,6 @@
 <h1 align="center">TCP Facts: unofficial T Cloud Public MCP server</h1>
 
-TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP and get answers from 2693 checked facts, each with its source, its check date and a validation level. It runs on your machine, reads only its own files, needs no key and opens no network connection unless you switch on live prices or the update check. Works with Claude Desktop, Claude Code, VS Code and any other MCP client. Dataset of 2026-12-07, a new one about every week.
+TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP and get answers from 2701 checked facts, each with its source, its check date and a validation level. It runs on your machine, reads only its own files, needs no key and opens no network connection unless you switch on live prices or the update check. Works with Claude Desktop, Claude Code, VS Code and any other MCP client. Dataset of 2026-12-08, a new one about every week.
 
 > **Unofficial and independent.** Not a product of, and not endorsed by, T-Systems or Deutsche Telekom; it speaks for nobody but its author. Built only from public sources (the public documentation, the public service description, the public price API), with respect for robots.txt and the terms of those sources. No customer data and no confidential information. No warranty: the provider's contract documents are binding.
 
@@ -16,8 +16,8 @@ For the security check of a work machine:
 
 <p align="center">
   <img alt="Unofficial" src="https://img.shields.io/badge/Status-Unofficial-c64a3d">
-  <img alt="Facts: 2693" src="https://img.shields.io/badge/Facts-2693-2f6fd1">
-  <img alt="Best before: 2027-01-06" src="https://img.shields.io/badge/Best_before-2027--01--06-e0b43a">
+  <img alt="Facts: 2701" src="https://img.shields.io/badge/Facts-2701-2f6fd1">
+  <img alt="Best before: 2027-01-07" src="https://img.shields.io/badge/Best_before-2027--01--07-e0b43a">
   <img alt="License: CC BY 4.0" src="https://img.shields.io/badge/License-CC_BY_4.0-3f9d5a">
   <a href="#mcp-clients"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8a63b8"></a>
 </p>
@@ -26,30 +26,30 @@ For the security check of a work machine:
 
 ## What this proves
 
-- **2693 facts**, each with its source and check date: `jq -s 'map(select(.id)) | length' facts.jsonl`
-- **1748 facts tested live** on a TCP tenant, the others from the service description or the vendor documentation: `jq -s 'map(select(.grade == "live")) | length' facts.jsonl`
+- **2701 facts**, each with its source and check date: `jq -s 'map(select(.id)) | length' facts.jsonl`
+- **1749 facts tested live** on a TCP tenant, the others from the service description or the vendor documentation: `jq -s 'map(select(.grade == "live")) | length' facts.jsonl`
 - **76 services** of the service description of 18.11.2026, each offered or not in services.md, 76 of them with a plain fact: `jq -Rn '[inputs | select(test("^- [0-9]"))] | length' services.md`
-- **13 weekly releases** since 2026-10-10, this one of 2026-12-07: `gh release list --repo shimoza/tcp-facts --limit 1000 --json tagName --jq length`
+- **14 weekly releases** since 2026-10-10, this one of 2026-12-08: `gh release list --repo shimoza/tcp-facts --limit 1000 --json tagName --jq length`
 
 Example fact, as facts.md holds it (`jq -c 'select(.id == "KB-232P")' facts.jsonl` shows its source):
 - Each ECS flavor exposes info:cpu:name in os_extra_specs, giving CPU microarchitecture and clock, for example Intel Cascade Lake 2.6GHz. The newest s9 and c9 families return masked values such as Intel CPU N.NGHz or General Purpose Processor. (KB-232P, V4 kept live, checked 2026-07-19)
 
-Freshness: 222 of the 2693 facts wait for a recheck and are used with their check date: `jq -c 'select(.recheck_due) | {id, checked}' facts.jsonl`. 109 of the 2693 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date. A fact that changes by itself (availability and stock, flavor lists, quotas) is checked again when it expires, after 30 days for availability; every other fact holds until a reason appears: a release note, a changed section of the service description, a changed documentation page, a refute at its last check or a contradiction a project reported.
+Freshness: 223 of the 2701 facts wait for a recheck and are used with their check date: `jq -c 'select(.recheck_due) | {id, checked}' facts.jsonl`. 109 of the 2701 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date. A fact that changes by itself (availability and stock, flavor lists, quotas) is checked again when it expires, after 30 days for availability; every other fact holds until a reason appears: a release note, a changed section of the service description, a changed documentation page, a refute at its last check or a contradiction a project reported.
 
-Released 2026-12-07. Licence: the facts are CC BY 4.0 (LICENSE); the code, tcp_facts_mcp.py, is Apache-2.0 (LICENSE-CODE). Every number above is in STATS.json with the command that counts it.
+Released 2026-12-08. Licence: the facts are CC BY 4.0 (LICENSE); the code, tcp_facts_mcp.py, is Apache-2.0 (LICENSE-CODE). Every number above is in STATS.json with the command that counts it.
 
 
 ## No MCP client?
 
 Attach facts.md to any assistant (ChatGPT, Claude, Gemini, Copilot or a local model) and type `Use the attached TCP Facts. Answer: <your question>`. The file carries its own rules in its first lines. For one topic only, take its file from topics/.
 
-Build of 2026-12-07 06:12 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
+Build of 2026-12-08 09:24 UTC. A later build of the same day replaces this one under the same name; the manifest carries the build time.
 
-2693 checked facts about T Cloud Public (TCP) with the list of orderable services. Made to be dropped into any AI assistant. Prices are not part of the dataset: they come live from the public price API with --live.
+2701 checked facts about T Cloud Public (TCP) with the list of orderable services. Made to be dropped into any AI assistant. Prices are not part of the dataset: they come live from the public price API with --live.
 
-1748 facts were tested live on a TCP tenant, 773 come from the vendor documentation and 172 from the service description (revision 18.11.2026). No fact from hearsay, no customer, no project, no credential.
+1749 facts were tested live on a TCP tenant, 780 come from the vendor documentation and 172 from the service description (revision 18.11.2026). No fact from hearsay, no customer, no project, no credential.
 
-343 of the 773 documentation facts come from the open source repositories of the GitHub organisation opentelekomcloud-docs, published under the Apache License 2.0. The public source of each of the others is in facts.jsonl. The documentation website is not crawled, its robots.txt disallows all robots. Sources whose terms forbid automated analysis are not used, so the community portal and internal documentation are left out. The live checks ran on the compiler's own TCP test tenants.
+343 of the 780 documentation facts come from the open source repositories of the GitHub organisation opentelekomcloud-docs, published under the Apache License 2.0. The public source of each of the others is in facts.jsonl. The documentation website is not crawled, its robots.txt disallows all robots. Sources whose terms forbid automated analysis are not used, so the community portal and internal documentation are left out. The live checks ran on the compiler's own TCP test tenants.
 
 
 ## What the facts cover
@@ -134,10 +134,10 @@ Every fact carries one level, after its id in facts.md and as "level" in facts.j
 | level | what it means | how it stays true | facts |
 |---|---|---|---|
 | V4 kept live | Tested live on a TCP tenant and inside its check period. | A check block repeats the test every week by itself. | 109 |
-| V3 live | Tested live on a TCP tenant and inside its check period. | No check block yet: it is tested again when it expires. | 1572 |
+| V3 live | Tested live on a TCP tenant and inside its check period. | No check block yet: it is tested again when it expires. | 1573 |
 | V2 contract | Stated by the current service description and inside its check period. | Checked again when the service description gets a new revision. | 43 |
-| V1 docs | Taken from the vendor documentation and inside its check period. | Checked again when its documentation page changes or when it expires. | 747 |
-| V0 recheck due | Past its check date, or a recheck contradicted it. | Use it only with its check date and say that it waits for a recheck. | 222 |
+| V1 docs | Taken from the vendor documentation and inside its check period. | Checked again when its documentation page changes or when it expires. | 753 |
+| V0 recheck due | Past its check date, or a recheck contradicted it. | Use it only with its check date and say that it waits for a recheck. | 223 |
 
 
 ## Before you use it with a public model
@@ -161,7 +161,7 @@ Four prompts, which a client shows as commands: check_requirements (a requiremen
 
 Resources, to attach a whole file instead of single hits: services.md, every topics/<topic>.md, STATS.json, CHANGES.jsonl and the three tables.
 
-Tables: flavors.jsonl (one row per flavor and region with vCPU, RAM, family, GPU, check date and source), availability.jsonl (one row per service and region, offered yes or no) and mapping.jsonl (one row per AWS or Azure service with the TCP service or none, a fit grade of same, close, partly or none, the gap and the fact ids). A row is written only with a source or a checked fact behind it, and the four table tools answer from the rows alone: a flavor, a region or a service without a row is unknown, never a guess. A flavor row from the price list shows that the flavor is priced, not that it can be ordered. A region counts as proven only with a row of that region. A mapping is a judgement, not a promise: read the gap with every fit that is not same.
+Tables: flavors.jsonl (one row per ECS flavor and region with vCPU, RAM, family, GPU, check date and source; flavors of RDS and the other database services are not in it), availability.jsonl (one row per service and region, offered yes or no) and mapping.jsonl (one row per AWS or Azure service with the TCP service or none, a fit grade of same, close, partly or none, the gap and the fact ids). A row is written only with a source or a checked fact behind it, and the four table tools answer from the rows alone: a flavor, a region or a service without a row is unknown, never a guess. A flavor row from the price list shows that the flavor is priced, not that it can be ordered. A region counts as proven only with a row of that region. A mapping is a judgement, not a promise: read the gap with every fit that is not same.
 
 Other names: a search or a service check that names a service of AWS or Azure or a German term finds the TCP service of the same purpose (S3, Blob Storage and Objektspeicher find OBS) and says that it took the name as an alias. The list is aliases.json. An alias helps the search: it does not say that the two services behave the same.
 
@@ -215,7 +215,7 @@ facts.md: all facts, grouped by topic. facts.jsonl: the same facts with source, 
 
 ## Dates and licence
 
-Built 2026-12-07. Best before 2027-01-06, 30 days on: after that date take a fresh copy. 109 of the 2693 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date. A fact that changes by itself (availability and stock, flavor lists, quotas) is checked again when it expires, after 30 days for availability; every other fact holds until a reason appears: a release note, a changed section of the service description, a changed documentation page, a refute at its last check or a contradiction a project reported. Prices are not part of the dataset: the live price API is the source of truth before any quote.
+Built 2026-12-08. Best before 2027-01-07, 30 days on: after that date take a fresh copy. 109 of the 2701 facts have a weekly automated check (level V4: `jq -s 'map(select(.level == "V4")) | length' facts.jsonl`). Every other fact carries its own check date. A fact that changes by itself (availability and stock, flavor lists, quotas) is checked again when it expires, after 30 days for availability; every other fact holds until a reason appears: a release note, a changed section of the service description, a changed documentation page, a refute at its last check or a contradiction a project reported. Prices are not part of the dataset: the live price API is the source of truth before any quote.
 
 Dataset: TCP Facts, github.com/shimoza/tcp-facts.
 

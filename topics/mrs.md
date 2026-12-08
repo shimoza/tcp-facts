@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: mrs
+# TCP Facts 2026-12-08: mrs
 
 - HetuEngine 2.1.0 on MRS 3.5.0-LTS (Trino 399 base) ships a full Iceberg connector in plugin/hetu-iceberg with iceberg-core, iceberg-api, iceberg-parquet, iceberg-orc and iceberg-hive-metastore 1.4.1, alongside Delta Lake and Hudi connectors and connectors for clickhouse, elasticsearch, hbase, mysql, oracle and postgresql. (KB-22JC, V3 live, checked 2026-12-05)
 - POST /web/api/v2/clusters/1/services/{name}/commands/start (also stop and restart) with an empty JSON body returns HTTP 202 and a commandId. A second command issued while one is still running is refused with error code (08-4000031). (KB-2TO7, V3 live, checked 2026-07-28)

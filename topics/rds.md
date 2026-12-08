@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: rds
+# TCP Facts 2026-12-08: rds
 
 - If the primary DB instance of Relational Database Service (RDS) fails, the system switches automatically to the standby DB instance within 5 minutes and the connection IP address remains unchanged. Applications must reconnect automatically after the failover. (KB-2CCO, V1 docs, checked 2026-11-28)
 - On 2026-11-20 in eu-de GET /v3/{project_id}/flavors/mysql?version_name=8.0 returned 138 flavors, from 1 vCPU with 2 GB RAM up to 64 vCPUs with 512 GB RAM. (KB-2E3H, V3 live, checked 2026-11-20)
@@ -23,7 +23,10 @@ On 2026-10-19 the state is: 1:flavors.0.spec_code has rds.mysql. (KB-2NF7, V4 ke
 - On 2026-09-16 in eu-de the RDS datastore listing returned mariadb 10.5 with HTTP 200, while the flavors call for that engine version returned zero flavors. A datastore listing that shows a version is not proof that the version can be ordered.
 On 2026-10-19 the state is: 2:flavors.0.spec_code lacks rds. (KB-6SR2, V4 kept live, checked 2026-11-28)
 - IAM GET /v3/domains/{domain_id}/groups/{group_id}/roles lists a group's domain-wide roles and GET /v3/projects/{project_id}/groups/{group_id}/roles its project roles (for example OBS OperateAccess at domain level, DRS FullAccess in eu-de); both need a key with IAM read rights. (KB-6WDF, V3 live, checked 2026-11-27)
+- For a managed self-run database, TCP Managed Services installs and configures the DBMS on the customer's ECS, starts and stops it, patches it in consultation with the customer (no major version upgrades) and clears DBMS faults; faults at application level (referential integrity, faulty SQL scripts) are not covered. (KB-6XJ5, V1 docs, checked 2026-12-08)
+- Under TCP Managed Services the customer provides all usage rights and software licences unless Telekom provides them by written agreement, and always provides the licence for an Oracle DBMS. (KB-7C3L, V1 docs, checked 2026-12-08)
 - Changing the storage class of an RDS instance from CLOUDSSD to ESSD is an online operation on T Cloud Public (TCP) in eu-de. It took about 90 seconds, caused no failover and did not interrupt a psql session polling every second. (KB-7JAC, V3 live, checked 2026-03-10)
+- TCP Managed Services Basic manages databases only on RDS (MSSQL, MySQL, PostgreSQL); Managed Services Standard and Advanced also manage self-run MSSQL, MySQL, MariaDB, Oracle and PostgreSQL on the customer's ECS, and only these two packages include the high availability service (active-passive, active-active, clustering). (KB-7XXI, V1 docs, checked 2026-12-08)
 - Encryption at rest on an RDS instance is selected at create time by passing the UUID of a KMS key in disk_encryption_id. (KB-A3NA, V1 docs, checked 2026-09-25)
 - On 2026-11-27 in eu-de GET /v3/{project_id}/flavors/SQLServer?version_name=2022_SE listed the 8 vCPU / 256 GB flavors rds.mssql.x1.2xlarge.32, .32.ha and .32.rr (group_type dedicated) with az_status sellout in eu-de-02 and normal in eu-de-01 and eu-de-03. (KB-ACJW, V3 live, checked 2026-11-27)
 - An RDS flavor resize between the x1 and n1 families took about 9 minutes and triggered a failover. The standby is resized first, then the roles switch, then the former master is resized, and a client polling every second kept its connection. (KB-B6OL, V3 live, checked 2026-03-10)
@@ -45,7 +48,9 @@ On 2026-10-19 the state is: 2:flavors.0.spec_code lacks rds. (KB-FBFG, V4 kept l
 - RDS for MySQL storage can only be scaled up and never down. The maximum allowed storage is 4,000 GB, each scale-up adds at least 10 GB and there is no limit on the number of scale-ups. An instance with less than 5 GB of available storage becomes read-only. (KB-KNGF, V1 docs, checked 2026-11-28)
 - Point-in-time restore of RDS for MySQL works to a new, the original or an existing DB instance. RDS downloads the most recent full backup from OBS and replays incremental backups at an average speed of 30 MB/s. (KB-KXOR, V1 docs, checked 2026-11-28)
 - Relational Database Service (RDS) for PostgreSQL allows a maximum of five read replicas per primary DB instance. Read replicas have no automated or manual backups and no database or account creation. Their specifications must be greater than or equal to those of the primary. (KB-L42X, V1 docs, checked 2026-11-28)
+- The TCP RDS product page states that the flavor families General purpose (n1) and Dedicated (x1) replaced the old General-enhanced family in the service description from June 2024 and maps old to new flavors for MySQL and PostgreSQL only; it gives no mapping row for SQL Server. (KB-MH7S, V1 docs, checked 2026-12-08)
 - RDS for MySQL on T Cloud Public (TCP) supports a maximum of 100,000 tables. A minor version upgrade may fail with more tables. (KB-NYI6, V1 docs, checked 2026-11-28)
+- The TCP Managed Services price table (eu-de) lists Custom MSSQL license standard and Custom MSSQL license enterprise as monthly items without reserved prices, next to the Custom MSSQL operation item; the document does not state what one licence item covers (instance, cores or edition size); all Managed Services prices come on top of the infrastructure costs and a base package fee. (KB-O4AX, V1 docs, checked 2026-12-08)
 - An RDS for MySQL 8.0 HA instance (rds.mysql.n1.medium.2.ha, CLOUDSSD) created with availability_zone eu-de-01,eu-de-02 put the master in eu-de-01 and the standby in eu-de-02; a manual backup completed in 81 s, a read replica (rds.mysql.n1.medium.2.rr) was ACTIVE after 543 s, and an EIP was bound and unbound with PUT /v3/{project_id}/instances/{id}/public-ip. (KB-PV37, V3 live, checked 2026-11-20)
 - IAM GET /v3/users/{user_id} for a deleted user returns HTTP 404 'Could not find user: <id>', and GET /v3/groups/{group_id}/users no longer lists it. (KB-QALO, V3 live, checked 2026-11-27)
 - Relational Database Service (RDS) supports cross-AZ high availability. When primary/standby DB instances are created, different AZs can be selected for them. (KB-QIGQ, V1 docs, checked 2026-11-28)

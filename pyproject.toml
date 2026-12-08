@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tcp-facts-mcp"
-version = "2026.12.7"
+version = "2026.12.8"
 description = "TCP Facts: unofficial T Cloud Public (TCP) MCP server with checked facts for Claude and any MCP client. CC BY 4.0."
 requires-python = ">=3.10"
 dependencies = []

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: ecs
+# TCP Facts 2026-12-08: ecs
 
 - Each ECS flavor exposes info:cpu:name in os_extra_specs, giving CPU microarchitecture and clock, for example Intel Cascade Lake 2.6GHz. The newest s9 and c9 families return masked values such as Intel CPU N.NGHz or General Purpose Processor. (KB-232P, V4 kept live, checked 2026-07-19)
 - The service description contracts an availability SLA for ECS, EVS and OBS. Periods in which at least one AZ of the region stays up are excluded from the downtime calculation. (KB-23F7, V0 recheck due, contract, checked 2026-10-14)
@@ -214,7 +214,7 @@
 - root_volume.size in the ECS create body and bandwidth.size in the EIP assign body are typed Integer. A quoted value such as "40" is rejected with a type error that names the field. (KB-RIBI, V3 live, checked 2026-08-18)
 - A job_id is polled at the service that issued it, each under the same /v1/{project_id}/jobs/{job_id} shape: ECS actions such as changeos, volume attach and power operations on ecs.eu-de.otc.t-systems.com, EVS volume create and delete on evs.eu-de.otc.t-systems.com, and IMS image actions on ims.eu-de.otc.t-systems.com. (KB-RIC7, V3 live, checked 2026-07-30)
 - POST /v1/{project_id}/cloudservers wants in nics.subnet_id the VPC subnet id, which is the network_id of a port; the subnet_id in the fixed_ips of a port is the Neutron IPv4 subnet id, and the create refuses it with HTTP 400 Ecs.1200 (detail Ecs.0038) "subnet ... is not exist". GET /v1/{project_id}/subnets maps the two as id and neutron_subnet_id. (KB-RIDB, V3 live, checked 2026-11-18)
-- The documented ways to reset a Windows administrator password on an ECS are changing it inside the running OS, or detaching the system disk and attaching it to a temporary ECS. (KB-RIVY, V1 docs, checked 2026-06-10)
+- The documented ways to reset a Windows administrator password on an ECS are changing it inside the running OS, or detaching the system disk and attaching it to a temporary ECS. (KB-RIVY, V0 recheck due, docs, checked 2026-06-10)
 - PUT /v2.1/{project_id}/servers/{server_id}/metadata/{key} with {"meta": {key: value}} on a running ECS (eu-de) answered 200, and the guest read the new value from http://169.254.169.254/openstack/latest/meta_data.json (field meta) without a restart: in two timed changes the value was there 6 seconds and less than one second after the PUT, and later changes of the same key arrived within one 15-second probe round each. (KB-RJCB, V3 live, checked 2026-11-30)
 - Each ECS flavor publishes a cond:image condition in os_extra_specs, and all s9 sizes list __support_kvm=true and __support_kvm_hi1822_hiovs=true. The condition refers to the image's KVM tags and virtual_env_type, not to whether the image is public or private. (KB-RK7V, V4 kept live, checked 2026-07-20)
 - An ECS create with a dot in the server name (for example a flavor name as suffix) answers HTTP 400 Ecs.0005 with the detail Ecs.0915: the name of the server includes an invalid character. (KB-RSO5, V3 live, checked 2026-11-21)
@@ -233,7 +233,6 @@
 - POST /v1/{project_id}/cloudservers/delete with delete_publicip true and delete_volume true removed a pi5e Windows ECS together with its EIP and system disk, and a new ECS created right after in the same subnet with the same security group and key pair finished its job with SUCCESS; the new EIP got a different address. (KB-SKNL, V3 live, checked 2026-12-04)
 - In eu-de-01, 326 of 329 ECS flavors carry cond:operation:status = abandon while instances still run on them, and only 3 carry normal. The per-AZ condition field, not the global status field, reflects whether a flavor can be used. (KB-SPTH, V4 kept live, checked 2026-08-18)
 - On T Cloud Public (TCP) in eu-de, at equal vCPU and memory, the s9 general-purpose ECS family has a lower pay-as-you-go hourly rate than the s7n and s3 general-purpose families and than the dedicated c9 family. (KB-SRKV, V2 contract, checked 2026-11-28)
-- On eu-de the g7v flavors list only eu-de-01 in cond:operation:az: g7v.2xlarge.8 and g7v.4xlarge.8 normal, g7v.6xlarge.8 sellout (GET flavors of 2026-11-27). (KB-STAB, V3 live, checked 2026-11-27)
 - The ECS changeos operation is served at /v2/{project_id}/cloudservers/{server_id}/changeos in TCP eu-de. The same path under v1 returns HTTP 404. (KB-SW4Q, V3 live, checked 2026-09-25)
 - IDA ICE needs at minimum Windows 10 with hardware-accelerated OpenGL and 512 MB RAM; EQUA recommends Windows 11, a CPU with a high single-core clock, a fast SSD and fast RAM, and several cores only for split simulations, parametric runs and co-simulation; the network version needs a central licence manager. (KB-SWU5, V1 docs, checked 2026-12-02)
 - On a Windows guest, Cloudbase-Init sets the guest name during first boot and reboots the machine, so a deployment that sets the guest name carries one extra reboot. (KB-SXN2, V3 live, checked 2026-09-02)

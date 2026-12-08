@@ -1,6 +1,6 @@
 {
  "dataset": "TCP Facts",
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "note": "Other names of TCP services: names of AWS and Azure services, German terms and common terms, each with the TCP service of the same purpose. A pointer for the search, not a statement that two services behave the same. The names of other providers belong to them.",
  "aliases": [
   {

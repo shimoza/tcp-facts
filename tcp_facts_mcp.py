@@ -126,6 +126,25 @@ ENV_LIVE, ENV_CHECK_UPDATE = "TCP_FACTS_LIVE", "TCP_FACTS_CHECK_UPDATE"
 _DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MAX_PRICE_ANSWER = 32 * 1024 * 1024    # --live reads no more of the price API than this
 MAX_LINE = 8 * 1024 * 1024             # a longer line from the client is a parse error
+MAX_NESTING = 5000                     # a message nested deeper is a parse error, on every Python version
+_JSON_STRING = re.compile(r'"(?:[^"\\]+|\\.)*"', re.S)
+_NOT_BRACKET = re.compile(r"[^\[\]{}]+")
+_BRACKET_STEP = {"[": 1, "{": 1, "]": -1, "}": -1}
+
+
+def _too_deep(text: str) -> bool:
+    """True when a message nests arrays and objects deeper than MAX_NESTING (strings left out). Up to Python 3.13 the
+    json decoder refused such a message with RecursionError itself; from 3.14 on it parses about 100000 levels and
+    the code that walks the message would fail outside the parse error instead."""
+    if text.count("[") + text.count("{") <= MAX_NESTING:
+        return False
+    steps = map(_BRACKET_STEP.__getitem__, _NOT_BRACKET.sub("", _JSON_STRING.sub("", text)))
+    depth = 0
+    for step in steps:
+        depth += step
+        if depth > MAX_NESTING:
+            return True
+    return False
 ALIASES_FILE = "aliases.json"          # other names (AWS, Azure, German) of TCP services, written by the build
 CHANGES_FILE = "CHANGES.jsonl"         # the facts added, amended and retired, release by release
 STATS_FILE = "STATS.json"
@@ -1075,7 +1094,13 @@ def price_find(ds: Dataset, query: str, region: str = "eu-de", service: str | No
         out.update(count=0, rows=[], note=LIVE_ONLY)
         return out
     if not service:
-        out.update(count=0, rows=[], note="give the service short name (such as ecs, evs, rds) for a live price")
+        # no request without a service (the request goes to one service of the price API), but the hint names the
+        # one the words of the query point to, so the example of the description works on the second call
+        guessed = service_of(terms)
+        out.update(count=0, rows=[], note="give the service short name (such as ecs, evs, rds) for a live price"
+                   + ("; for this query: service %s" % guessed if guessed else ""))
+        if guessed:
+            out["service_hint"] = guessed
         return out
     got = _live(ds, service, region, terms)
     if got is None:
@@ -1085,6 +1110,20 @@ def price_find(ds: Dataset, query: str, region: str = "eu-de", service: str | No
     if not got["rows"]:
         out["note"] = "no price row matches; try a flavor (s3.large.2) or a product word"
     return out
+
+
+_ECS_FLAVOR = re.compile(r"^[a-z]{1,3}[0-9]{1,2}[a-z]{0,2}\.[0-9]{0,2}x?[a-z]{0,6}[0-9]{0,2}\.[0-9]{1,3}$")
+_DB_WORD = re.compile(r"^(rds|mssql|mysql|postgresql|sqlserver|rds\..*|db\..*)$")
+
+
+def service_of(terms: list[str]) -> str:
+    """The service short name a query without one means: a database word or flavor is rds, an ECS flavor
+    such as s3.large.2 is ecs, anything else is "" (the tool then asks for the service); 2026-12-08."""
+    if any(_DB_WORD.match(t) for t in terms):
+        return "rds"
+    if any(_ECS_FLAVOR.match(t) for t in terms):
+        return "ecs"
+    return ""
 
 
 _LIVE_FIELDS = (("id", "id"), ("service", "productId"), ("product", "productName"), ("flavor", "opiFlavour"),
@@ -1361,7 +1400,7 @@ TOOLS = [
          "required": ["since"], "additionalProperties": False}},
     {"name": "tcp_flavor_find", "title": "Find TCP flavors",
      "annotations": dict(READ_ONLY, title="Find TCP flavors"),
-     "description": "The server flavors of TCP that pass filters, from the flavor table of the dataset, the "
+     "description": "The ECS server flavors of TCP (no database flavors) that pass filters, from the flavor table of the dataset, the "
                     "smallest first: vCPU, RAM in GiB, family, GPU, region and availability zone. Up to 20 rows, "
                     "each with its check date, where the size comes from (basis) and the citation lines of the "
                     "facts that name the flavor. A row from the price list shows that the flavor is priced, not "
@@ -1424,8 +1463,9 @@ TOOLS = [
     {"name": "tcp_price_find", "title": "Find a TCP price",
      "annotations": dict(READ_ONLY, title="Find a TCP price"),
      "description": "Live TCP prices from the public price API. The dataset holds no price list: without --live "
-                    "the tool answers that prices are live only and how to turn --live on; with --live it needs a "
-                    "service short name. Every word of the query "
+                    "the tool answers that prices are live only and how to turn --live on; with --live it needs the "
+                    "service short name; without one it names the service the query points to (an ECS flavor is ecs, "
+                    "a database word rds) in service_hint. Every word of the query "
                     "must appear in the row (id, service, product, flavor or OS). Up to 20 rows, prices per unit in "
                     "EUR net: payg, reserved_* per month, reserved_upfront_*. Every row carries its fetch time and "
                     "the address of the price API: give a price with that time.",
@@ -1855,7 +1895,10 @@ def serve(ds: Dataset, stdin=None, stdout=None) -> None:
             out = _error(None, PARSE_ERROR, "a line longer than %d bytes" % MAX_LINE)
         else:
             try:
-                msg = json.loads(line.decode("utf-8"))
+                text = line.decode("utf-8")
+                if _too_deep(text):
+                    raise RecursionError("nested deeper than %d levels" % MAX_NESTING)
+                msg = json.loads(text)
             except (ValueError, UnicodeDecodeError, RecursionError):    # nested deeper than the parser goes: not JSON
                 out = _error(None, PARSE_ERROR, "not JSON")
             else:

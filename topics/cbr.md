@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: cbr
+# TCP Facts 2026-12-08: cbr
 
 - A crash-consistent restore of a Windows ECS backed up during continuous writes contained one truncated file out of 37, while a comparison run with writes stopped and the volume cache flushed before the backup contained zero damaged files out of 57. (KB-3PZR, V3 live, checked 2026-09-02)
 - Creating a CBR vault with consistent_level app_consistent returns HTTP 400 with error code BackupService.6126, while crash_consistent returns 200. The API enum accepts both values. Checked on a vault with object_type server. (KB-3T3I, V3 live, checked 2026-09-02)
@@ -46,7 +46,6 @@
 - The TCP service description, as checked on 2026-09-16, names neither CBR backup locking nor OBS WORM. (KB-MC6B, V2 contract, checked 2026-11-28)
 - CBR backup deletion is asynchronous: delete calls return success while the backups move to state `deleting`, and a list call issued right after still counts all of them. They drain to zero in about 60 seconds. A resource removed from a vault sits at `protect_status: removing` for the same window. (KB-MYLM, V3 live, checked 2026-09-16)
 - A first CBR backup of a 10 GB SAS data disk in eu-de, started with POST /v3/{project_id}/checkpoints in a disk vault, went from waiting_protect through protecting to available in about four and a half minutes. (KB-MZ2T, V3 live, checked 2026-11-20)
-- A CBR backup policy with trigger pattern FREQ=DAILY;BYHOUR=22;BYMINUTE=00 and operation_definition timezone UTC+01:00 produced daily automatic backups with created_at 22:00 (seconds 32 to 41), as read by GET /v3/{project_id}/backups on eu-de; the timezone field did not shift the created_at hour. (KB-MZPC, V3 live, checked 2026-11-27)
 - Back-to-back CBR backup share calls did not hit a rate limit in a test on 2026-12-05: ten share and unshare calls of one backup (POST and DELETE /v3/{project_id}/backups/{backup_id}/members) sent with no pause all answered 2xx. A share is accepted with PUT /v3/{project_id}/backups/{backup_id}/members/{member_id} and a body of status accepted and vault_id with no member wrapper, and the vault must exist in the accepting project. (KB-PAUD, V3 live, checked 2026-12-05)
 - A CBR vault created with POST /v3/{project_id}/vaults protects disks when billing.object_type is disk and the resource entries use type OS::Cinder::Volume. Whole-server protection uses the resource type OS::Nova::Server instead. (KB-PP2P, V3 live, checked 2026-08-26)
 - Encryption of a volume created from a CBR backup is decided when the volume is created, since per the EVS documentation the encryption attribute of a disk cannot be changed afterwards. For an encrypted backup shared into another tenant the CBR documentation also requires the key to be shared with the recipient. (KB-Q6ES, V1 docs, checked 2026-09-25)

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: sfs
+# TCP Facts 2026-12-08: sfs
 
 - A single SFS Turbo file system in T Cloud Public (TCP) holds at most 32 TB. At most 500 compute nodes can mount one SFS Turbo file system at the same time. (KB-4AXF, V1 docs, checked 2026-11-28)
 - Scalable File Service (SFS) provides scalable shared file storage based on NFSv3 inside the customer's tenant. It is offered as SFS General Purpose with volumes up to 4 PB and as SFS Turbo in Standard, Performance and HPC types (HPC 20 to HPC 1000) from 500 GiB up to 1 PB. The Regions and Endpoints page lists an SFS endpoint in eu-de and an SFS Turbo endpoint in eu-nl. (KB-4I6S, V0 recheck due, contract, checked 2026-10-14)

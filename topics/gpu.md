@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-07. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-06. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-07: gpu
+# TCP Facts 2026-12-08: gpu
 
 - On 2026-11-10 a g7v.2xlarge.8 ECS from Enterprise_Windows-Server_2022_STD_amd64_uefi_prev in eu-de came up with the same NVIDIA driver 539.72 (CUDA 12.2) as the Windows Server 2025 _prev image, the A40-8Q in WDDM mode with 8192 MiB, and with the RDP GPU policies set by user_data the RDP session desktop (dwm, explorer) ran on the GPU. (KB-27DP, V3 live, checked 2026-11-10)
 - The ECS documentation says G6, G7 and G7v ECS from a public image carry the NVIDIA GRID driver and the GRID licence has to be bought and configured by the customer; live on 2026-11-10 a g7v.2xlarge.8 from the Windows Server 2022 and 2025 _prev public images showed License Status Licensed (NVIDIA RTX Virtual Workstation) with a one-day lease and no licence set up by the user (KB-RHYN, KB-B7IL). An imported customer image is not covered by that observation. (KB-2DTS, V1 docs, checked 2026-10-21)
