@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: dns
+# TCP Facts 2026-12-14: dns
 
 - A signed parent zone's denial of DS stays in resolver caches after a DS is published. Measured caps on the public resolvers: Google 1800 s, Quad9 about 3600 s, Cloudflare honours the parent SOA MINIMUM in full. (KB-34BU, V3 live, checked 2026-09-10)
 - Domain Name Service (DNS) allows the record set types A, CNAME, MX, AAAA, TXT, SRV, NS, SOA and CAA in public zones. Private zones allow A, CNAME, MX, AAAA, TXT, SRV, SOA and PTR. (KB-3AC2, V1 docs, checked 2026-11-28)
@@ -33,7 +33,9 @@
 - Each of the nine EIPs of a test project in eu-de answered a reverse DNS lookup on 2026-09-25 with a default name that starts with ecs-, carries the address with dashes and ends in reverse.open-telekom-cloud.com, while the DNS user guide shows the pattern ecs-xx-xx-xx-xx under a compute domain. The guide says a PTR record created in the DNS service replaces this default and deleting it brings the default back. (KB-NIB4, V3 live, checked 2026-09-25)
 - A batch import of record sets into Domain Name Service (DNS) takes a maximum of 500 record sets at a time. (KB-OO74, V1 docs, checked 2026-11-28)
 - A signed TCP public zone that delegates nothing beneath it works. The platform does not insert a child DS automatically when parent and child are both public zones in the same tenant. (KB-POVU, V3 live, checked 2026-09-10)
+- A private zone of Domain Name Service can be associated only with VPCs of the own account: the overview of private zones says that you can only associate VPCs that you have created using your own account. A private zone therefore does not reach a VPC of another tenant, also when both VPCs hang on one Enterprise Router: each tenant keeps its own private zones with the records its VPCs must resolve. (KB-QETY, V1 docs, checked 2026-12-10)
 - The TCP DNS signer is online and signs per RRset at write time, separately on each nameserver. The RRSIG validity window runs from 30 days before signing to 730 days after, so a published window reads 760 days wide and one zone carries several windows at once. (KB-RCXE, V3 live, checked 2026-09-10)
+- The DNS quota is read with GET /v2/quotamg/dns/quotas?domain_id={account id} on the DNS endpoint; without the query parameter domain_id the call answers 400 APIGW.0106. It returns limit and used count for zone 50, private_zone 50, record_set 500, ptr_record 50, inbound_endpoint 50, outbound_endpoint 50 and resolver_rule 50. (KB-TOUE, V3 live, checked 2026-12-10)
 - The default quotas of Domain Name Service (DNS) on T Cloud Public (TCP) per account are 50 private zones and 50 PTR records, besides 50 public zones and 500 record sets. (KB-TSVM, V1 docs, checked 2026-11-28)
 - Default DNS quota on TCP is 50 public zones and 500 record sets. (KB-TWRY, V1 docs, checked 2026-09-10)
 - The DNS DNSSEC resource is registered read-only. POST, PUT, PATCH and DELETE on /v2/zones/{id}/dnssec return 404 APIGW.0101 with the text "method POST not found", both with AK/SK signing and with IAM tokens. (KB-W7XD, V3 live, checked 2026-09-10)

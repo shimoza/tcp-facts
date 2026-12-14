@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: kms
+# TCP Facts 2026-12-14: kms
 
 - A KMS grant of the default EVS key evs/default to another tenant was rejected, while the same grant on a custom KMS key was accepted. (KB-2RBG, V1 docs, checked 2026-09-25)
 - The eu-de price API lists KMS keys under two records: OTC_KMS_UD_D (KMS Default Masterkey) with a zero hourly rate and OTC_KMS_UD_C (KMS Customer Masterkey) with an hourly rate, so only keys the customer creates are billed. (KB-3V62, V3 live, checked 2026-11-20)
@@ -30,8 +30,9 @@
 - Automatic rotation changes only the key material while key ID, alias, description and permissions stay. Data is not re-encrypted and KMS keeps all versions: it encrypts with the latest and decrypts with the version that encrypted the data. (KB-RJRS, V1 docs, checked 2026-09-25)
 - A key with imported material cannot be rotated. The key stays bound to its material, so after deletion or expiry only the same material can be imported again. (KB-RMY5, V1 docs, checked 2026-09-25)
 - Rotation needs an enabled key whose origin is KMS. Asymmetric keys can only be rotated manually while default keys and keys with imported material cannot be rotated. (KB-SWEF, V1 docs, checked 2026-09-25)
-- The platform supplies default customer master keys named evs/default and obs/default, so disk encryption and OBS default encryption work without creating a key first. Keys are listed with POST /v1.0/{project_id}/kms/list-keys filtered by key_state. (KB-UKFK, V3 live, checked 2026-06-15)
+- The platform supplies default customer master keys named evs/default and obs/default, so disk encryption and OBS default encryption work without creating a key first. Keys are listed with POST /v1.0/{project_id}/kms/list-keys filtered by key_state. (KB-UKFK, V0 recheck due, live, checked 2026-06-15)
 - Keys whose material KMS generated differ from keys with imported material: their material cannot be deleted by hand or given an expiry time and the symmetric ones can be rotated. (KB-UTXY, V1 docs, checked 2026-09-25)
+- GET /v1.0/{project_id}/kms/user-quotas returns the KMS quotas of a project with limit and used count: type CMK (custom keys) with quota 100 and type grant_per_CMK with quota 100, the same in eu-de and eu-nl. It is a GET, so a read-only key can check the key quota although the key list call is a POST. (KB-VSOK, V3 live, checked 2026-12-10)
 - KMS rotates a custom symmetric key automatically once rotation is enabled for it. Rotation is off by default and the period is 30 to 365 days with 365 as default. (KB-W26T, V1 docs, checked 2026-09-25)
 - Material can be imported for every key spec KMS offers: AES_256, HMAC_256, HMAC_384, HMAC_512, RSA_2048, RSA_3072, RSA_4096, EC_P256 and EC_P384. (KB-WXCI, V1 docs, checked 2026-09-25)
 - Cloud Secret Management Service (CSMS) is a service for managing credentials (secrets): users and applications create, retrieve, update and delete secrets centrally throughout their lifecycle instead of hardcoding them or keeping them in plain-text configuration. The service description of 09.10.2026 announces CSMS as expected to be available from 1 April 2027, and on 2026-09-25 its API was not yet reachable in eu-de (KB-GUHJ). (KB-X6WM, V0 recheck due, contract, checked 2026-10-14)

@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: ai
+# TCP Facts 2026-12-14: ai
 
 - A 400 validation error is a FastAPI error list that echoes the submitted request body, so the prompt can end up in client error logs. (KB-234F, V3 live, checked 2026-09-21)
 - The Responses API is not natively supported and its support is very limited. The function calling guide confirms it for text, tool calls and streaming on gpt-oss-120b and for tool calls on the GPT-6 models, and some models return HTTP 400 for it. (KB-2PKY, V1 docs, checked 2026-11-28)
@@ -22,7 +22,7 @@
 - Evaluation models are free with a plan, run in the EU/EEA only and carry an explicit liability exclusion for production or real-data use. The list is at https://docs.llmhub.t-systems.net/plans/test. (KB-62LJ, V1 docs, checked 2026-11-28)
 - The Category 1 backend is vLLM; system_fingerprint starts with "vllm-". (KB-7PHA, V3 live, checked 2026-09-21)
 - In v1.24 the service description removed the section on the chat frontend (Playground), so the Playground is no longer a contracted feature. (KB-B5UT, V1 docs, checked 2026-10-08)
-- A customer who sends personal data must sign a data processing agreement (Telekom template), available on request. (KB-BVS7, V1 docs, checked 2026-06-12)
+- A customer who sends personal data must sign a data processing agreement (Telekom template), available on request. (KB-BVS7, V0 recheck due, docs, checked 2026-06-12)
 - Category 2 models in v1.25.1 of 06.11.2026 (17): on Azure Sweden GPT-5.6 Sol, GPT-5.6 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-6 Astra; on Azure GPT-Image-2; Ada-Text (Azure France); on GCP and Azure Mistral Medium 3.5, Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1; on GCP Gemini 3 Flash, 3.5 Flash, 3.8 Flash, 4 Argon and 3 Pro Image. (KB-CN3H, V1 docs, checked 2026-11-28)
 - Category 1 models are operated by Telekom on T Cloud Public / Industrial AI Cloud. Data is processed in the EU/EEA and/or in countries with an EU adequacy decision. (KB-EZ6O, V1 docs, checked 2026-11-28)
 - A stream always ends with a usage chunk whose choices list is empty, even without stream_options.include_usage. A client that reads choices[0] on every chunk fails on it. (KB-FTZX, V3 live, checked 2026-09-21)
@@ -32,7 +32,7 @@
 - Category 2 models are not operated by Telekom. Requests go directly to the third-party provider, processing can take place outside the EU/EEA, the provider can use sub-processors worldwide and the customer accepts the provider's terms and data protection rules. (KB-HC2L, V1 docs, checked 2026-10-08)
 - There is no latency or time-to-first-token target; the docs say the SLA covers API availability only. (KB-J2X4, V1 docs, checked 2026-08-21)
 - A wrong key returns 401 "Incorrect API key was provided". A deactivated key returns 401 "Your API Key is deactivated...". A request without an Authorization header returns 403 "Missing authentication". (KB-JLYF, V3 live, checked 2026-09-26)
-- Every request authenticates with the header "Authorization: Bearer <API key>". The OpenAI SDK works when OPENAI_API_KEY and OPENAI_BASE_URL are set. (KB-JNV5, V1 docs, checked 2026-06-12)
+- Every request authenticates with the header "Authorization: Bearer <API key>". The OpenAI SDK works when OPENAI_API_KEY and OPENAI_BASE_URL are set. (KB-JNV5, V0 recheck due, docs, checked 2026-06-12)
 - Whisper has a 448-token context per request. Audio longer than about 2.5 minutes came back with duplicated text or a lost final segment, so long audio must be split. (KB-JWXS, V3 live, checked 2026-09-08)
 - Prefix caching matches exact token prefixes only. T Cloud models use the request fields save_cache and cache_salt; Anthropic models use cache_control. The docs call cache counters diagnostics, not a billing statement. (KB-K6QW, V1 docs, checked 2026-08-21)
 - A free trial key from the API Key Portal unlocks all models, including the Premium models. For a production plan the provider asks to be contacted. (KB-L5JU, V1 docs, checked 2026-11-28)

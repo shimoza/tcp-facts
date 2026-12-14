@@ -1,18 +1,18 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: migration
+# TCP Facts 2026-12-14: migration
 
 - In POST /v3/{project_id}/jobs/batch-creation the subnet of the DRS replication instance is passed in the field customize_sutnet_id, spelled sutnet, and DRS places the instance in that subnet (batch-detail inst_info.ip in it). The field is mandatory: a body that spells it customize_subnet_id is refused with DRS.M00201 (The parameter customize_sutnet_id is empty). (KB-46C6, V3 live, checked 2026-12-05)
 - After a failed or forcibly stopped DRS PostgreSQL task (DELETE /v3/{project_id}/jobs/batch-jobs with delete_type terminate or force_terminate) its logical replication slot can stay on the source. The DRS docs drop it with SELECT pg_drop_replication_slot('<slot>') as the task's own source database user; on RDS for PostgreSQL root also has the Replication attribute. (KB-5WJI, V1 docs, checked 2026-09-25)
-- DRS MySQL online migration through the v3 batch API in eu-de, RDS for MySQL 8.0 to RDS for MySQL 8.0 over the VPC (net_type vpc): POST /v3/{project_id}/jobs/batch-creation with node_type high was CONFIGURATION after 152 s (node_type micro is refused with DRS.10020002); batch-connection succeeded for source (end_point_type so) and target (ta); batch-precheck passed 100 % with alarms only for GTIDSET_MISSING and destination disk size; after batch-starting the task reached INCRE_TRANSFER_STARTED in 124 s; DELETE /v3/{project_id}/jobs/batch-jobs with terminate, then delete, removed it. The older path /v3/{project_id}/jobs/batch-creation-jobs answers APIGW.0101. (KB-7D7W, V3 live, checked 2026-11-20)
+- DRS MySQL online migration through the v3 batch API in eu-de, RDS for MySQL 8.0 to RDS for MySQL 8.0 over the VPC (net_type vpc): POST /v3/{project_id}/jobs/batch-creation with node_type high was CONFIGURATION after 152 s (node_type micro is refused with DRS.10020002); batch-connection succeeded for source (end_point_type so) and target (ta); batch-precheck passed 100 % with alarms only for GTIDSET_MISSING and destination disk size; after batch-starting the task reached INCRE_TRANSFER_STARTED in 124 s; DELETE /v3/{project_id}/jobs/batch-jobs with terminate, then delete, removed it. The older path /v3/{project_id}/jobs/batch-creation-jobs answers APIGW.0101. (KB-7D7W, V0 recheck due, live, checked 2026-11-20)
 - In POST /v3/{project_id}/jobs/batch-connection each entry of the jobs array tests one endpoint of a task, with end_point_type "so" for the source and "ta" for the target. The examples in the API reference send one endpoint per request. (KB-BSBV, V1 docs, checked 2026-09-25)
 - The DRS job list, POST /v3/{project_id}/jobs, returns the total number of jobs in total_record. On 2026-09-25 the answer carried no count field at all (in February count came back as 0), so paging has to use total_record. (KB-BSE2, V3 live, checked 2026-09-25)
 - Per the DRS API reference the incremental replication delay incre_trans_delay is read with POST /v3/{project_id}/jobs/batch-progress, a call separate from batch-detail and batch-status. The error fields error_code and error_message come back from POST /v3/{project_id}/jobs/batch-status and also in each batch-detail result. (KB-BZUP, V1 docs, checked 2026-09-25)

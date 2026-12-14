@@ -1,21 +1,21 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: sdrs
+# TCP Facts 2026-12-14: sdrs
 
 - A planned SDRS switchover has as a precondition that all servers in the protection group are stopped, and the documented procedure stops them as one of its steps. (KB-2DJW, V1 docs, checked 2026-09-02)
 - SDRS uses storage-based synchronous replication. It ensures disk data consistency but cannot ensure application consistency. (KB-3DVW, V1 docs, checked 2026-09-02)
 - SDRS commits to an RTO within 30 minutes, excluding DNS, security group and customer script steps. (KB-6SBH, V1 docs, checked 2026-08-26)
 - GET /v1/{project_id}/sdrs/quotas returns the SDRS quotas. In eu-de the listing showed a quota of 10 server groups (protection groups) and 100 replication pairs. (KB-AYIP, V4 kept live, checked 2026-08-26)
 - In a controlled A/B on two identical s3.large.2 servers with the same heavy write load on the root filesystem, both the SDRS failover arm and the CBR restore arm produced a server that did not come up. One run per arm, and the superblock evidence exists only for the CBR arm. (KB-CIYG, V3 live, checked 2026-09-02)
-- An EVS disk from an s9 server replicates under SDRS, fails over and comes back byte-exact, although the s9 server itself is refused as a protected instance. Attaching the replica while the pair exists returns Ecs.0205. DELETE /replications/{id} with delete_target_volume false removes the pair and keeps both volumes. (KB-EKA5, V3 live, checked 2026-08-26)
+- An EVS disk from an s9 server replicates under SDRS, fails over and comes back byte-exact, although the s9 server itself is refused as a protected instance. Attaching the replica while the pair exists returns Ecs.0205. DELETE /replications/{id} with delete_target_volume false removes the pair and keeps both volumes. (KB-EKA5, V0 recheck due, live, checked 2026-08-26)
 - POST /v1/{project_id}/protected-instances creates an SDRS protected instance from a server group id and a server id. The optional flavorRef sets the flavour of the DR-site server and defaults to the production flavour. (KB-F2T4, V3 live, checked 2026-08-26)
 - On two test tenants in eu-de, SDRS operations produced zero CTS traces while other services wrote traces in the same window. The CTS documentation lists SDRS as a supported service with 24 trace names. (KB-HBF5, V3 live, checked 2026-09-02)
 - POST /v1/{project_id}/replications creates an SDRS replication pair from a server group id, a volume id and a name, and the request carries no flavour field at all. Deleting the pair with delete_target_volume false keeps both volumes. (KB-HQXJ, V3 live, checked 2026-08-26)
@@ -29,8 +29,8 @@
 - Storage Disaster Recovery Service (SDRS) replicates the block storage data of servers to another availability zone, so that after an outage of one availability zone the servers are started with current data in the other zone. A DR drill function tests the disaster recovery at any time. The Regions and Endpoints page lists the SDRS API endpoint in eu-de. (KB-QJ3S, V0 recheck due, contract, checked 2026-10-14)
 - POST /v1/{project_id}/protected-instances/{id}/resize changes flavours: production_flavorRef affects the production server, dr_flavorRef the DR server, flavorRef both, and when flavorRef is present the other two are ignored. The servers being changed must be SHUTOFF and the protection group available or protected. (KB-ROOO, V3 live, checked 2026-08-26)
 - GET /v1/{project_id}/active-domains lists the SDRS replication domains with their local and remote replication clusters, which is how the usable AZ pair is read. In eu-de the listing showed one domain, local cluster eu-de-02 and remote cluster eu-de-01. (KB-SWH2, V4 kept live, checked 2026-11-28)
-- SDRS failover with dr_type migration moves the network identity. The old production server ends SHUTOFF with no addresses and the DR server comes up with the same private IP and the same EIP. Binding a new EIP returns VPC.0511 PortInUse, and reachability takes 40 to 60 seconds. (KB-UC5C, V3 live, checked 2026-08-26)
-- An SDRS drill created with POST /v1/{project_id}/disaster-recovery-drills needs a drill VPC different from the protection group VPC, otherwise error SDRS.1907, and that VPC has to carry the same subnet CIDR block, otherwise error SDRS.1909. (KB-WGOJ, V3 live, checked 2026-08-26)
+- SDRS failover with dr_type migration moves the network identity. The old production server ends SHUTOFF with no addresses and the DR server comes up with the same private IP and the same EIP. Binding a new EIP returns VPC.0511 PortInUse, and reachability takes 40 to 60 seconds. (KB-UC5C, V0 recheck due, live, checked 2026-08-26)
+- An SDRS drill created with POST /v1/{project_id}/disaster-recovery-drills needs a drill VPC different from the protection group VPC, otherwise error SDRS.1907, and that VPC has to carry the same subnet CIDR block, otherwise error SDRS.1909. (KB-WGOJ, V0 recheck due, live, checked 2026-08-26)
 - SDRS on T Cloud Public (TCP) answers under https://sdrs.eu-de.otc.t-systems.com/v1/{project_id}. The same paths called against the eu-nl SDRS host returned HTTP 404 with error APIGW.0101. (KB-WVBD, V3 live, checked 2026-08-26)
 - Across one full SDRS lifecycle CTS recorded 1018 traces over 9 hours across 11 service types and none from SDRS, with an active tracker and with ECS, EVS, VPC and CBR logging normally. None of the 24 documented SDRS trace names appeared. (KB-X6YB, V3 live, checked 2026-08-26)
 - In eu-de, creating an SDRS protected instance from an s9, m9 or c9 ECS returned 400 SDRS.1353, also when a supported DR-site flavour was named explicitly. (KB-XGSC, V3 live, checked 2026-08-26)

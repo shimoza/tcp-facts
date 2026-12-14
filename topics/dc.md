@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-08. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-14. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-07. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-13. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-08: dc
+# TCP Facts 2026-12-14: dc
 
 - The TCP-side BGP ASN for Direct Connect is 65146 in eu-de and 64512 in eu-nl. (KB-2245, V0 recheck due, docs, checked 2026-09-25)
 - A Direct Connect (DC) virtual gateway can be associated with only two different devices. (KB-2AEG, V1 docs, checked 2026-11-28)
@@ -17,7 +17,7 @@
 - The TCP Direct Connect API reference marks the virtual interface field rate_limit (Boolean, default false) and the neighbor field route_limit (Integer, 50) as reserved fields. (KB-6WOJ, V1 docs, checked 2026-11-28)
 - On 2026-09-25 GET /v1/{project_id}/quotas on vpc.eu-de reported physicalConnect 10 and virtualInterface 50 for the checked account, the same as the documented Direct Connect quotas. (KB-7UBZ, V3 live, checked 2026-09-25)
 - Direct Connect (DC) provides a dedicated network connection between the customer's on-premises network and VPCs, through a network provider the customer engages for the data center connection; the cloud side uses a virtual gateway and virtual interfaces. Dedicated ports and hosted ports are offered, a redundant two-port setup is possible and a colocation space can be rented to terminate the line on own equipment such as a crypto box or firewall. The Regions and Endpoints page lists API endpoints for DC in eu-de and eu-nl. (KB-APXI, V0 recheck due, contract, checked 2026-10-14)
-- Direct Connect is billed as three separate items: the port (§6.5.5), the bandwidth and a one-off setup fee. (KB-B2OA, V3 live, checked 2026-11-12)
+- Direct Connect is billed as three separate items: the port (§6.5.5), the bandwidth and a one-off setup fee. (KB-B2OA, V0 recheck due, live, checked 2026-11-12)
 - Two Direct Connect (DC) connections from different locations in the same region are mutually redundant and work in active/standby mode. Services switch automatically to the other connection if one fails. (KB-D4AG, V1 docs, checked 2026-11-28)
 - When a Direct Connect (DC) connection is used to reach Elastic Load Balancing (ELB), the load balancer must use Source IP hash as the load balancing algorithm and sticky sessions must be disabled. (KB-DUMS, V1 docs, checked 2026-11-28)
 - The Direct Connect guide warns that 100.64.0.0/10 as a remote subnet may make services such as OBS, DNS and API Gateway unavailable. (KB-EW2O, V0 recheck due, docs, checked 2026-09-25)
