@@ -1,17 +1,15 @@
-<!-- TCP Facts, dataset of 2026-12-21. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-24. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-20. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-23. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-21: rds-pg
+# TCP Facts 2026-12-24: rds-pg
 
-- On RDS for PostgreSQL, session_replication_role is an instance-level parameter, so one change plus a configuration reload applies to every database on that instance. (KB-37XS, V3 live, checked 2026-02-04)
-- During a DRS sync into RDS for PostgreSQL the destination instance runs with session_replication_role set to replica, which suppresses foreign key enforcement and user-defined triggers. Enforcement resumes when the parameter is set back to origin. (KB-3ADW, V1 docs, checked 2026-09-25)
 - A major version upgrade of RDS for PostgreSQL creates a new DB instance and keeps the original, which stays billed until it is released. Rollback is impossible, and read replicas and DR instances are left out of the upgrade and have to be created again. (KB-44WY, V1 docs, checked 2026-09-25)
 - The state of the pre-check or the upgrade is read with GET .../major-version/status?action=check or action=upgrade (running, success or failed). Past runs are listed with GET .../major-version/inspection-histories and GET .../major-version/upgrade-histories. (KB-6CHD, V1 docs, checked 2026-09-25)
 - Incremental DDL synchronization in a DRS PostgreSQL task needs the hwdrs_ddl_info table, the hwdrs_ddl_function() function and the hwdrs_ddl_event event trigger on the source plus the Incremental DDLs option. Table-level object selection syncs only TRUNCATE, DROP TABLE and ALTER TABLE; database-level selection adds CREATE SCHEMA and CREATE TABLE, CREATE, ALTER and DROP of sequences and indexes plus CREATE VIEW and ALTER VIEW. (KB-AG4T, V1 docs, checked 2026-09-25)
@@ -24,7 +22,7 @@
 - For RDS for PostgreSQL, disk encryption covers the instance disk. Backup files stored in OBS stay outside that encryption scope. (KB-PB6D, V1 docs, checked 2026-09-16)
 - In a live DRS migration into RDS for PostgreSQL on 2026-02-04 the job copied data and schemas but no roles, and schemas whose owning role was missing on the destination ended up owned by root. The DRS documentation lists users in the sync scope from PostgreSQL to RDS for PostgreSQL when the source account can read pg_authid and the destination account has CREATEROLE. (KB-TDGZ, V1 docs, checked 2026-09-25)
 - Iceberg catalog options on TCP, as tested: the MRS Hive Metastore (tables register with table_type ICEBERG and HetuEngine reads them), a JDBC catalog on RDS PostgreSQL when there is no MRS cluster, and a Hadoop catalog on OBS, which upstream Iceberg advises only for a single writer. (KB-UDT3, V3 live, checked 2026-07-28)
-- ANALYZE can run on a DRS destination database while the DRS task is still syncing; it is a read-only metadata operation and the sync continues through it. (KB-WUQG, V3 live, checked 2026-12-05)
+- ANALYZE can run on a DRS destination database in RDS for PostgreSQL while the DRS task is still syncing. In a test on RDS for PostgreSQL 16 on 2026-12-05 an ANALYZE during the incremental phase took 0.4 seconds, the task kept its status and rows inserted at the source before and after it arrived. (KB-WUQG, V3 live, checked 2026-12-05)
 - Tables replicated by DRS into RDS for PostgreSQL get planner statistics from autoanalyze on the destination without a manual ANALYZE. In a test with RDS for PostgreSQL 16, a 5000-row table read reltuples 5000 and last_autoanalyze set within seconds after the full load, while last_analyze was still empty. (KB-XKBA, V3 live, checked 2026-12-05)
 - A major version upgrade of RDS for PostgreSQL through the API runs GET /v3/{project_id}/instances/{instance_id}/major-version/available-version for the allowed targets, POST .../major-version/inspection with target_version for the pre-check, then POST .../major-version/upgrade. The upgrade needs a successful check report for the same source and target version made within the last seven days. (KB-XT4X, V1 docs, checked 2026-09-25)
 - POST .../major-version/upgrade also requires is_change_private_ip. With true the floating IP of the source instance moves to the new instance and statistics_collection_mode (before_change_private_ip or after_change_private_ip) becomes mandatory, with false the source keeps its IP and the new instance gets a new floating IP. (KB-YJPI, V1 docs, checked 2026-09-25)

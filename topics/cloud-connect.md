@@ -1,13 +1,19 @@
-<!-- TCP Facts, dataset of 2026-12-21. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-24. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-20. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-23. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-21: cloud-connect
+# TCP Facts 2026-12-24: cloud-connect
 
+- A global connection bandwidth of Cloud Connect on T Cloud Public (TCP) exists only as geographic-region bandwidth, with Europe as the only geographic region, with bandwidth as the only charging option; the API gives a size of 2 to 300 Mbit/s. The cross-geographic-region, region and multi-city types and the 95th percentile billing are marked not supported (docs state of 2026-12-05). (KB-24DF, V1 docs, checked 2026-12-23)
+- A change of a Cloud Connect global connection bandwidth on T Cloud Public (TCP) takes effect immediately; only its name and size can be modified. It cannot be unbound from a central network while cross-site connection bandwidths are assigned from it and it cannot be deleted while in use. Deleting a cross-site connection bandwidth leaves the global connection bandwidth in place and charged and the charge starts with the purchase whether it is used or not. (KB-2XZ7, V1 docs, checked 2026-12-23)
+- Between the enterprise routers of a Cloud Connect central network on T Cloud Public (TCP) only 10 kbit/s are provided by default, for connectivity tests. For workloads a global connection bandwidth is bought and bound and a cross-site connection bandwidth is assigned from it to each pair of regions; the sum of the cross-site bandwidths must stay within the global connection bandwidth. (KB-BEVJ, V1 docs, checked 2026-12-23)
+- The Cloud Connect API of T Cloud Public (TCP) is account-scoped: its paths carry the account ID instead of a project ID, for example GET /v3/{domain_id}/gcn/quotas and PUT /v3/{domain_id}/gcn/central-network/{central_network_id}/connections/{connection_id}. A central network connection has the bandwidth type TestBandwidth (free, minimum bandwidth for connectivity tests) or BandwidthPackage (assigned from a global connection bandwidth). (KB-EWCT, V1 docs, checked 2026-12-23)
 - In Cloud Connect a central network can only have one policy and in each policy only one enterprise router can be added for a region. (KB-KWX3, V1 docs, checked 2026-11-28)
+- A Cloud Connect central network on T Cloud Public (TCP) is built from enterprise routers that the account owns: an enterprise router owned by another account cannot be used and Default Route Table Association and Default Route Table Propagation must be enabled on each router. All enterprise routers of the policy reach each other by default through peering connection attachments whose routes are propagated and the VPC CIDR blocks must not overlap unless static routes replace propagation. (KB-NM23, V1 docs, checked 2026-12-23)
+- Cloud Connect on T Cloud Public (TCP) is available in the EU-DE and EU-NL regions since the release note of 2026-04-21, whose title calls it a free public beta. It connects VPCs across both regions, offers bandwidth options from 2 to 300 Mbit/s and needs the VPCs of each region to be attached to an Enterprise Router. (KB-QHTF, V1 docs, checked 2026-12-23)

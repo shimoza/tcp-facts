@@ -1,15 +1,23 @@
-<!-- TCP Facts, dataset of 2026-12-21. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-24. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-20. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-23. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-21: ocr
+# TCP Facts 2026-12-24: ocr
 
+- The OCR APIs of T Cloud Public (TCP) take the image either Base64-encoded in the request body or as a URL, with a file size limit of 10 MB in both cases. Since the API reference change of 2025-08-18 the url parameter accepts only URLs provided by OBS; public HTTP or HTTPS URLs are no longer supported. (KB-25TV, V1 docs, checked 2026-12-23)
+- Optical Character Recognition (OCR) on T Cloud Public (TCP) has three APIs at the API reference state of 2026-12-05: General Text (POST /v2/{project_id}/ocr/general-text), General Table (/ocr/general-table) and Smart Document Recognizer (/ocr/smart-document-recognizer), the last added on 2025-03-04. Each API has to be subscribed in the OCR console of the region before it can be called; a call without subscription returns ModelArts.4204. (KB-4LAS, V1 docs, checked 2026-12-23)
 - General Table OCR of Optical Character Recognition (OCR) on T Cloud Public (TCP) recognizes only images in PNG, JPG, JPEG, BMP or TIFF format. General Text OCR accepts a wider list that includes GIF, WebP and PDF. (KB-63EM, V1 docs, checked 2026-11-28)
+- An OCR API of T Cloud Public (TCP) recognizes one image per call; there is no batch call, so several images need repeated calls from the caller's code. An image in OBS must be in the same region as the OCR service, cross-region OBS is not supported. (KB-7R5E, V1 docs, checked 2026-12-23)
 - General Text OCR of Optical Character Recognition (OCR) on T Cloud Public (TCP) accepts images with no side smaller than 15 or larger than 8,192 pixels. The area to be recognized must occupy more than 80% of the image. (KB-F7TW, V1 docs, checked 2026-11-28)
+- The OCR APIs of T Cloud Public (TCP) are called with an IAM token in the X-Auth-Token header. The token must be scoped to the project (OCR is a project-level service, otherwise ModelArts.0212), is valid for 24 hours and works only in the region it was issued for. The API reference documents no AK/SK signing for OCR. (KB-GYTL, V1 docs, checked 2026-12-23)
 - The Smart Document Recognizer of Optical Character Recognition (OCR) on T Cloud Public (TCP) recognizes a PDF file one page at a time and the pdf_page_number parameter selects the page. For accurate results a single page should hold 1,800 characters or less. (KB-GZPJ, V1 docs, checked 2026-11-28)
+- Permissions for Optical Character Recognition (OCR) on T Cloud Public (TCP) are IAM-project actions per API, for example ocr:generalText:subscribe or ocr:smartDocumentRecognizer:subscribe, with separate actions to subscribe or unsubscribe for other IAM users. The action table marks every OCR action as not supported for enterprise projects. (KB-TMQB, V1 docs, checked 2026-12-23)
+- General Text OCR on T Cloud Public (TCP) recognizes German: since the API reference change of 2024-11-15 German and English are the default when the language parameter is not set. The language list also names among others French, Italian, Spanish, Polish, Russian, Ukrainian, Turkish and Arabic. General Table OCR and the Smart Document Recognizer are documented for English and Chinese only. (KB-TWHV, V1 docs, checked 2026-12-23)
+- The service description of T Cloud Public (TCP) of 18.11.2026 lists three charged items for Optical Character Recognition (OCR): table recognition, text recognition and document recognition, each counted per 1,000 pieces. All three carry a rate for EU-DE only and n.a. for EU-NL. (KB-YS2O, V2 contract, checked 2026-12-23)
+- The OCR APIs of T Cloud Public (TCP) are throttled per user and minute by API Gateway: above the limit a call fails with APIG.0308 (policy user over ratelimit, time 1 minute) and the guide advises a retry after 2 to 5 seconds or strictly serial calls. The documentation gives no number for the limit. (KB-Z3MU, V1 docs, checked 2026-12-23)
