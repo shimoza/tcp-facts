@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TCP MCP server: unofficial T Cloud Public (TCP) MCP server | TCP Facts</title>
-<meta name="description" content="TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Checked facts about TCP services, limits, flavors and prices for Claude and any MCP client. Read-only, no key, CC BY 4.0.">
+<meta name="description" content="TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Checked facts about TCP services, limits, flavors and regions for Claude and any MCP client, live prices on request. Read-only, no key, CC BY 4.0.">
 <meta name="keywords" content="T Cloud Public MCP server, TCP MCP, TCP MCP server, T Cloud Public MCP, MCP server, Model Context Protocol, Claude, TCP Facts">
 <link rel="canonical" href="https://shimoza.github.io/tcp-facts/">
 <meta property="og:title" content="TCP Facts: unofficial T Cloud Public MCP server">
@@ -27,8 +27,8 @@ a{color:var(--accent)}footer{margin-top:40px;color:var(--muted);font-size:.85rem
 <body>
 <main>
 <h1>TCP Facts: unofficial T Cloud Public MCP server</h1>
-<p class="lead">TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP services, limits, flavors and prices and get answers from checked facts. Each fact has its source, its check date and a validation level.</p>
-<p class="note"><strong>Unofficial and independent.</strong> It is not a product of T-Systems or Deutsche Telekom and they do not endorse it. Built only from public sources. No warranty: the provider's contract documents are binding.</p>
+<p class="lead">TCP Facts is an unofficial T Cloud Public (TCP) MCP server. Ask your own assistant about TCP services, limits, flavors and regions and get answers from checked facts. Each fact has its source, its check date and a validation level. Prices are not stored in the facts: the server asks the public price API when you switch that on.</p>
+<p class="note"><strong>Unofficial and independent.</strong> It is not a product of T-Systems or Deutsche Telekom and they do not endorse it. Built from public sources (the public documentation, the public service description, the public price API) and own live checks on TCP. No customer data and no confidential information. No warranty: the provider's contract documents are binding.</p>
 
 <h2>Install</h2>
 <ul>
@@ -43,13 +43,25 @@ a{color:var(--accent)}footer{margin-top:40px;color:var(--muted);font-size:.85rem
 <li>Searches checked facts about T Cloud Public and cites each one with its id, check date and level.</li>
 <li>Says if a service is offered according to the public service description.</li>
 <li>Finds prices from the public price API when you switch on <code>--live</code>.</li>
-<li>Warns when the dataset is old. A new dataset comes out about every week.</li>
+<li>Warns when the dataset is old. A new dataset comes out every Monday.</li>
 <li>Lists the facts added, amended and retired since a date, such as the date of an offer.</li>
 <li>Finds ECS flavors by vCPU, RAM, family, GPU and zone, compares two flavors and says if a service is offered in a region.</li>
 <li>Maps a service of AWS or Azure to its TCP counterpart, with a fit grade, the gap and the facts behind it. A mapping is a judgement, not a promise.</li>
+<li>Lists open conflicts: pairs of facts that say different things, for example the documentation against a live test.</li>
+<li>Calculates sums and conversions exactly.</li>
 <li>Four prompts that a client shows as commands: check a requirement list, is it offered, size and price a setup, what changed.</li>
 <li>Knows other names: S3, Blob Storage and Objektspeicher find OBS.</li>
 </ul>
+
+<h2>How a fact gets here</h2>
+<ol>
+<li>A fact comes from the public documentation, the service description or a live check on TCP.</li>
+<li>It is stored with its source, check date and level.</li>
+<li>The build checks every release for names and secrets.</li>
+<li>The release on GitHub holds the facts, the tables, the changes and the server.</li>
+<li>The server runs on your machine. Your assistant answers with the fact id and its date.</li>
+</ol>
+<p>A fact is checked again when its source changes, when another fact contradicts it or when it is one of the short-lived ones, such as availability.</p>
 
 <h2>Safe for a work machine</h2>
 <ul>
