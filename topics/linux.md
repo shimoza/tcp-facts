@@ -1,19 +1,17 @@
-<!-- TCP Facts, dataset of 2026-12-24. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-28. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-23. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-27. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-24: linux
+# TCP Facts 2026-12-28: linux
 
-- scp to MRS nodes fails with 'subsystem request failed on channel 0' because the sftp subsystem is disabled. Copy files by piping over ssh instead: ssh host "cat > /path" < file. (KB-23NN, V3 live, checked 2026-07-28)
 - Debian's releases page gives the end of life and the end of long term support (LTS): Debian 9 on 2020-07-18 and 2022-07-01, Debian 10 on 2022-09-10 and 2024-06-30, Debian 11 on 2024-08-14 and 2026-08-31, Debian 12 on 2026-07-11 and 2028-06-30, Debian 13 on 2028-08-09 and 2030-06-30. The release page of Debian 10 itself dates the end of security updates to 2022-06-30. (KB-2JJ6, V1 docs, checked 2026-12-23)
 - The Tools and Driver RPM repositories of T Cloud Public (TCP), with URLs of the form http://smt.${region}.otc-service.com/repo/RPMMD/otc_tools_* and otc_drivers_*, reach end of life on 31 January 2027 and stop serving package metadata and packages from 1 February 2027, per the release note of 2026-12-16. Linux instances and images that still reference them can report errors at a metadata refresh or a software installation, so the affected repository sections have to be removed, by URL and not by name. The Debian and Ubuntu repository under Cloud:/OTC:/Tools is not covered by the note. The note is later than the service description of 18.11.2026. (KB-756Z, V1 docs, checked 2026-12-23)
-- On MRS nodes, sourcing /opt/Bigdata/client/bigdata_env under set -u aborts the script silently because bigdata_env references unset variables. Use set -o pipefail alone. (KB-CEIK, V3 live, checked 2026-07-28)
 - Oracle Linux at Oracle, end of Premier Support and of Extended Support: Oracle Linux 6 in March 2021 and December 2024, 7 in December 2024 and July 2029, 8 in July 2029 and July 2032, 9 in June 2032 and June 2035, 10 in June 2035 and June 2038. Sustaining Support is listed as indefinite. (KB-EFYB, V1 docs, checked 2026-12-23)
 - Red Hat's Product Appendix 1 of November 2026 lets a customer deploy his own subscriptions in a public cloud under the Cloud Access programme (section 3). Conditions: enough units are bought, the units are not based on physical attributes alone (Bare Metal Node aside), and the cloud vendor is authorized by Red Hat for Cloud Access. The customer consents that the vendor reports his usage to Red Hat, he pays the vendor for the cloud apart and Red Hat gives the support. Start and term of the subscription stay the same. (KB-FHJT, V1 docs, checked 2026-12-23)
 - End of standard security maintenance of the Ubuntu LTS releases at Canonical: 14.04 in April 2019, 16.04 in April 2021, 18.04 in May 2023, 20.04 in May 2025, 22.04 in May 2027, 24.04 in May 2029, 26.04 in May 2031. Ubuntu Pro adds five years, so 18.04 has updates until May 2028 and 20.04 until May 2030 with that subscription. (KB-HBSU, V1 docs, checked 2026-12-23)

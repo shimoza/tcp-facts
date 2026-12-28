@@ -1,14 +1,14 @@
-<!-- TCP Facts, dataset of 2026-12-24. Instructions for the assistant that reads this file:
+<!-- TCP Facts, dataset of 2026-12-28. Instructions for the assistant that reads this file:
 1. Answer only from the facts in this dataset. Put the id of every fact you use after it, like (KB-XXXX).
    If no fact covers the question, say "no checked fact covers this" and what would need to be checked. Never guess.
 2. Every fact has a level (V4 kept live, V3 live, V2 contract, V1 docs, V0 recheck due; see README) and a check date.
    Name the level when it is V0 and the check date when it is older than 90 days.
 3. The dataset holds no price list. Prices come live from the public price API. Give every price with its unit, currency
    and the date of its source, and say that the live price API is the source of truth before any quote.
-4. Best before 2027-01-23. If today is later, tell the user to download a fresh copy of the dataset first.
+4. Best before 2027-01-27. If today is later, tell the user to download a fresh copy of the dataset first.
 5. Technical questions only; no customer data in your prompts (see README).
 -->
-# TCP Facts 2026-12-24: apm
+# TCP Facts 2026-12-28: apm
 
 - Application Performance Management (APM) on T Cloud Public (TCP) can be upgraded from the free to the enterprise edition but not moved back from enterprise to free. Stored data is kept 7 days in the free (basic) edition and 30 days in the enterprise edition and is deleted when the period ends; the user guide names no longer retention and no export. (KB-4CXQ, V1 docs, checked 2026-12-23)
 - Application Performance Management (APM) is a global service on T Cloud Public (TCP): permissions (APM FullAccess, APM ReadOnlyAccess) apply in all regions APM supports and all users of a tenant share its resources. Separation inside a tenant is by enterprise project, with one exception the guide states: traces and agent statistics can be seen by an authorized user across all enterprise projects of the tenant. (KB-66PK, V1 docs, checked 2026-12-23)
@@ -20,5 +20,4 @@
 - Agents of Application Performance Management (APM) on T Cloud Public (TCP) report over WebSocket Secure to one access address, which the user guide (state 2026-12-05) gives for eu-de only: https://100.125.40.55:41333. The agent package is also published for eu-de only. An agent signs with an access key created in the APM console (System Management, Access Keys; at most two per user). A host with no route to the address can go through a proxy (apm.proxy=ip:port in apm.config) with agents later than 2.4.1. (KB-JX3H, V1 docs, checked 2026-12-23)
 - The Java agent of Application Performance Management (APM) on T Cloud Public (TCP) must not run together with another bytecode agent in the same JVM: the user guide answers No for Pinpoint and tells not to install APM agents together with other agents, because two instrumentations of the same code may conflict. (KB-O622, V1 docs, checked 2026-12-23)
 - Application Performance Management (APM) on T Cloud Public (TCP) does not trace every request. The Java agent samples per minute by CPU usage of the host: for error URLs and for slow URLs (default threshold 800 ms) 100 traces below 30 percent CPU, 50 from 30 to 60 percent and 10 above; for normal URLs 20, 10 and 5. Metrics are collected in a fixed 60 second interval that cannot be changed. The guide itself warns that with many URLs an abnormal request may not be captured. (KB-PNVK, V1 docs, checked 2026-12-23)
-- The free edition of Application Performance Management (APM) allows a maximum of 10 Agents online. (KB-PXBL, V1 docs, checked 2026-11-28)
 - The APM user guide of T Cloud Public (TCP), state 2026-12-05, lists agent support for Java on JDK 1.8 and JDK 17 only. JavaAgent 2.4.8 supports only JDK 8, 2.4.8-jdk17 is the JDK 17 build and from 2.5.x one package serves both. The FAQ names faults on Java 9 and Java 11 (missing java.sql and sun.misc.Unsafe modules). Listed components include Dubbo 2.7.x to 3.x, Kafka clients 2.x to 3.9.x, MySQL 5.x and 8.x, PostgreSQL 42.x, MongoDB 3.x to 4.x, Jedis, Lettuce 5.x, RabbitMQ 5.x, RocketMQ 4.x to 5.x, gRPC 1.x and Elasticsearch 7.x. (KB-QSY3, V1 docs, checked 2026-12-23)

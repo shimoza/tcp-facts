@@ -6,19 +6,19 @@
  "dataset": "TCP Facts",
  "facts": {
   "counted_by": "jq -s 'map(select(.id)) | length' facts.jsonl",
-  "value": 4029
+  "value": 3980
  },
  "facts_recheck_due": {
   "counted_by": "jq -s 'map(select(.recheck_due)) | length' facts.jsonl",
-  "value": 761
+  "value": 467
  },
  "facts_tested_live": {
   "counted_by": "jq -s 'map(select(.grade == \"live\")) | length' facts.jsonl",
-  "value": 1807
+  "value": 1742
  },
  "facts_weekly_check": {
   "counted_by": "jq -s 'map(select(.level == \"V4\")) | length' facts.jsonl",
-  "value": 82
+  "value": 186
  },
  "flavors_rows": {
   "counted_by": "jq -s 'map(select(.row)) | length' flavors.jsonl",
@@ -34,16 +34,16 @@
  },
  "mapping_rows": {
   "counted_by": "jq -s 'map(select(.row)) | length' mapping.jsonl",
-  "value": 137
+  "value": 135
  },
  "released": {
   "counted_by": "jq -r 'select(.dataset) | .date' facts.jsonl",
-  "value": "2026-12-24"
+  "value": "2026-12-28"
  },
  "service_description": "18.11.2026",
  "services_covered": {
   "counted_by": "services.md lines whose service a stable, positive fact of facts.jsonl opens with by name (awb dataset build, plain_service_facts): no jq expression, the match uses the service names",
-  "value": 75
+  "value": 74
  },
  "services_orderable": {
   "counted_by": "jq -Rn '[inputs | select(test(\"^- [0-9]\"))] | length' services.md",
